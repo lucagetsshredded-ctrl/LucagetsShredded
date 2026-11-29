@@ -47,6 +47,8 @@ try {
   await site.click('a.tile.big'); await site.waitForSelector('.prod');
   check(site.url().endsWith('/supplement-stack'), 'Adresse /supplement-stack');
   check((await site.$$('.prod')).length === 17, 'Supplements: alle 17 Produkte');
+  check((await site.$$('.prod .dose')).length === 17 && (await site.textContent('#supps')).includes('20 Tropfen'), 'Dosierung auf allen Karten');
+  check(await site.isHidden('#peps'), 'Peptide-Bereich unsichtbar, solange gesperrt');
   await site.click('[data-c="Organe & Gesundheit"]'); await site.waitForTimeout(200);
   check((await site.$$('.prod')).length === 6 && (await site.textContent('#supps')).includes('TUDCA'), 'Kategorie-Filter Organe & Gesundheit');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Supplements-Seite passt aufs Handy');
@@ -76,6 +78,10 @@ try {
   const t = await site.textContent('#protocols');
   check(t.includes('BPC-157') && t.includes('Testo E') && t.includes('250 mcg'), 'Website zeigt Protokoll nach Freischalten');
   check(!(await site.textContent('body')).includes('nicht öffentlich'), 'Hinweis nicht öffentlich verschwindet');
+  const st = await ctx.newPage(); await st.goto(BASE + '/supplement-stack'); await st.waitForSelector('#peps:not([hidden])', { timeout: 5000 });
+  check((await st.textContent('#peps')).includes('BPC-157') && (await st.textContent('#peps')).includes('250 mcg'), 'Supplement-Seite zeigt Peptide & Hormone nach Freischalten');
+  check(Math.abs(await st.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Peptide-Bereich passt aufs Handy');
+  await st.screenshot({ path: '/tmp/claude-0/-home-user-get-shredded-academy/de869c92-b101-5da4-8e67-beb8250df021/scratchpad/peps.png', fullPage: true }); await st.close();
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Protokoll-Seite passt aufs Handy');
   const home = await ctx.newPage(); await home.goto(BASE); await home.waitForSelector('#tile-prot:not([hidden])', { timeout: 5000 });
   check(true, 'Startseite: Protokoll-Kachel erscheint nach Freischalten'); await home.close();

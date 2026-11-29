@@ -67,10 +67,20 @@
     let cur = 'Alle';
     const draw = () => {
       $('chips').innerHTML = ['Alle', ...cats].map(c => `<button class="chip" aria-pressed="${c === cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-      $('supps').innerHTML = cats.filter(c => cur === 'Alle' || c === cur).map(c => `<h2 class="sec">${esc(c)}</h2><div class="pgrid">${S.supplements.filter(p => p.cat === c).map(p => `<a class="card prod" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="pimg"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div><b>${esc(p.name)}</b><span class="go">Ansehen ↗</span></a>`).join('')}</div>`).join('');
+      $('supps').innerHTML = cats.filter(c => cur === 'Alle' || c === cur).map(c => `<h2 class="sec">${esc(c)}</h2><div class="pgrid">${S.supplements.filter(p => p.cat === c).map(p => `<a class="card prod" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="pimg"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div><b>${esc(p.name)}</b>${p.dose ? `<span class="dose">${esc(p.dose)}</span>` : ''}${p.note ? `<span class="pnote">${esc(p.note)}</span>` : ''}<span class="go">Ansehen ↗</span></a>`).join('')}</div>`).join('');
     };
     $('chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cur = b.dataset.c; draw(); });
     draw();
+    // Peptide & Hormone: aktueller Stack aus dem Protokoll (nur wenn freigeschaltet)
+    fetchProt(500).then(rows => {
+      if (!rows.length || !$('peps')) return;
+      const since = (() => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - 13); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+      const cur = {}; rows.filter(e => e.day >= since).forEach(e => { if (!cur[e.substance]) cur[e.substance] = e; });
+      const list = Object.values(cur); if (!list.length) return;
+      const fmt = n => (+n).toLocaleString('de-DE', { maximumFractionDigits: 3 });
+      $('pep-list').innerHTML = list.map(e => `<div class="card mini"><span class="cat">${esc(e.category || '')}</span><b>${esc(e.substance)}</b><span class="big">${e.dose == null ? '' : esc(fmt(e.dose) + (e.unit ? ' ' + e.unit : ''))}</span>${e.note ? `<span class="muted">${esc(e.note)}</span>` : ''}</div>`).join('');
+      $('peps').hidden = false;
+    });
   }
 
   if (page === 'prot') loadProtocols();

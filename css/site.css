@@ -130,7 +130,7 @@ details summary{cursor:pointer}
 .strip{scroll-padding-left:16px}@media(max-width:640px){.hx-cue{display:none}}
 button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:left}.social .cp{display:block;text-align:right}.social small{display:block;font-size:11px;color:var(--or2);text-align:right}
 /* Hero v3: Foto größer, verschwindet beim Scrollen mit */
-.hx-img{transform-origin:50% 12%;transform:scale(calc(1.16 + var(--p) * .22));filter:blur(calc(var(--p) * 18px)) brightness(calc(1 - var(--p) * .35));opacity:calc(1 - var(--p) * 1.15)}
+.hx-img{transform-origin:50% 12%;transform:scale(calc(1.16 + var(--p) * .14));filter:blur(calc(var(--p) * 14px)) brightness(calc(1 - var(--p) * .3)) saturate(calc(1 + var(--p) * .15));opacity:calc(1 - var(--p) * .35)}
 .hx-text{bottom:calc(26px + env(safe-area-inset-bottom));filter:blur(calc(var(--p) * 16px));opacity:calc(1 - var(--p) * 1.6)}
 .hx-shade{background:linear-gradient(180deg,rgba(5,5,5,0) 0%,rgba(5,5,5,0) 62%,rgba(5,5,5,.75) 86%,#050505 100%)}
 @media(min-width:900px){.hx-img{transform-origin:50% 10%;transform:scale(calc(1.02 + var(--p) * .18))}}
@@ -152,3 +152,10 @@ button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:le
 .tday .muted,.meal .muted{margin:10px 0 0;font-size:13px}
 /* Ernährung */
 .meal{margin-bottom:12px}.meal ul{margin:0;padding-left:18px;display:grid;gap:4px}
+
+/* Dosierung auf den Supplement-Karten */
+.prod .dose{font-size:13px;font-weight:700;color:var(--or2);line-height:1.35}
+.prod .pnote{font-size:12px;color:var(--mut);line-height:1.4}
+.prod .go{margin-top:auto}
+#peps .mini .big{font-size:20px}
+#peps .lead{margin:0 0 12px}
