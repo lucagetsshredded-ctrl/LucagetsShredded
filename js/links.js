@@ -18,7 +18,7 @@ window.SITE = {
   discountCode: '',     // z. B. 'LUCA10', sobald du einen hast
   supplementCategories: ['Protein & Carbs', 'Leistung', 'Organe & Gesundheit', 'Vitamine & Mineralien', 'Schlaf & Stress', 'Sonstiges'],
   supplements: [
-    { cat: 'Protein & Carbs',       name: '100% Dairy Whey',         img: 'img/products/whey.webp',             dose: '60 g täglich', url: 'https://www.gnlaboratories.com/products/100-dairy-whey-1000g-gn' },
+    { cat: 'Protein & Carbs',       name: '100% Dairy Whey',         img: 'img/products/whey.webp',             dose: '100 g täglich', note: '30 g in Meal 1, 30 g in Meal 3, 40 g in Meal 4', url: 'https://www.gnlaboratories.com/products/100-dairy-whey-1000g-gn' },
     { cat: 'Protein & Carbs',       name: 'Maltodextrin DE6',        img: 'img/products/maltodextrin.webp',     dose: '20 g an Trainingstagen', note: 'Nur im Intra-Shake', url: 'https://www.gnlaboratories.com/products/maltodextrin-de6' },
     { cat: 'Leistung',              name: 'Pure Creatine Creapure®', img: 'img/products/kreatin.webp',          dose: '10 g täglich', url: 'https://www.gnlaboratories.com/products/pure-creatine-creapure-gn-laboratories' },
     { cat: 'Organe & Gesundheit',   name: 'TUDCA',                   img: 'img/products/tudca.webp',            dose: '2 Kapseln täglich', note: 'Auf leeren Magen', url: 'https://www.gnlaboratories.com/products/tudca-60-kapseln' },
