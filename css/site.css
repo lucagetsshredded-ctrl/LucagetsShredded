@@ -179,3 +179,4 @@ button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:le
 @media(min-width:900px){.hx-bg{display:none}.hx-img{top:0;left:auto;right:0;margin:0;width:min(58vw,820px);height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;object-position:50% 12%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%);transform:scale(calc(1 + var(--p) * .12))}}
 @media(prefers-reduced-motion:reduce){.hx-bg{transform:none!important}}
 @media(min-width:900px){.hx-bg{display:block;filter:blur(40px) brightness(.3)}.hx-img{right:6vw;width:min(52vw,calc(100svh * .75));-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 75%,transparent 100%);object-position:50% 0}}
+@media(max-width:899px){.hx-img{width:min(95%,calc(76svh * .75));top:calc(8px + env(safe-area-inset-top))}}
