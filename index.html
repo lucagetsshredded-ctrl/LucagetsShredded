@@ -37,8 +37,16 @@
   </section>
 
   <section id="protocols" hidden>
-    <h2 class="sec">Meine Protokolle</h2>
-    <p class="sub">Kommt bald.</p>
+    <h2 class="sec">Mein Protokoll</h2>
+    <p class="sub">Alles, was ich nehme, jeden Tag dokumentiert. Transparent, ohne Geheimnisse.</p>
+    <div class="card warn"><b>Wichtig:</b> Das ist mein persönliches Tagebuch, keine Empfehlung und keine Anleitung. Ich verkaufe nichts davon und nenne keine Bezugsquellen. Alles, was in deinen Körper kommt, gehört mit einem Arzt besprochen.</div>
+    <h3 class="h3">Aktuell (letzte 14 Tage)</h3>
+    <div class="pgrid cur" id="pr-cur"></div>
+    <h3 class="h3">Verlauf</h3>
+    <div class="card"><label class="fl">Substanz<select id="pr-sel"></select></label><div id="pr-chart" class="chart"></div><p class="sub" id="pr-chart-sub"></p></div>
+    <h3 class="h3">Tagebuch</h3>
+    <div id="pr-log"></div>
+    <button class="btn sec" id="pr-more" hidden>Ältere Tage anzeigen</button>
   </section>
 
   <footer>

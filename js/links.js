@@ -29,6 +29,10 @@ window.SITE = {
     { name: 'Base Powder',              img: 'img/products/base.webp',             url: 'https://www.gnlaboratories.com/products/base-powder-gn-laboratories' }
   ],
 
-  // Protokolle: false = Bereich ausgeblendet (erst einschalten, wenn rechtlich geprüft)
-  showProtocols: false
+  // Protokolle: kommen live aus deinem Coach-Dashboard (Bereich "Protokoll").
+  // Ein- und ausschalten tust du dort mit "Öffentlich schalten" – hier musst du nichts ändern.
+  protocolApi: {
+    url: 'https://hkyzquyclywfrplvtxmr.supabase.co',
+    key: 'sb_publishable_PHFYreWYih3VQqfcA8j1ug_8gTB5sQA'
+  }
 };

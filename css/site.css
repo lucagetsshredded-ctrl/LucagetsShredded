@@ -36,3 +36,12 @@ a{color:inherit}
 footer{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--mut);font-size:12px;margin:40px 0 16px}
 :focus-visible{outline:2px solid var(--or2);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.warn{border-left-color:#ff5b5b;margin-bottom:6px;font-size:14px;color:var(--mut)}.warn b{color:var(--tx)}
+.h3{font-size:16px;margin:22px 0 10px}
+.mini{display:flex;flex-direction:column;gap:2px;padding:14px}.mini .cat{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--or2)}.mini .big{font-size:22px;font-weight:800}.mini .muted{color:var(--mut);font-size:12px}
+.fl{display:grid;gap:4px;font-size:13px;color:var(--mut);max-width:320px}
+select{background:#0b0b0d;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--tx);font:inherit;width:100%}
+.chart{margin-top:14px}.chart svg{width:100%;height:auto;display:block}
+.day{margin-bottom:10px;padding:14px 16px}.day ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.day li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-top:1px solid var(--line);padding-top:6px}.day li span:last-of-type{color:var(--or2);font-weight:600}.day small{flex-basis:100%;color:var(--mut)}
+#pr-more{margin-top:6px;border:0;cursor:pointer;font:inherit;font-weight:700}
+.chart svg{height:150px}.axis{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:6px}
