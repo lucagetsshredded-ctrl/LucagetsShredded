@@ -40,7 +40,7 @@ window.SITE = {
 
   // Über mich
   about: {
-    text: 'Ich bin Luca, 18, und trainiere seit knapp zwei Jahren. Hier dokumentiere ich alles, was ich mache: Training, Ernährung, Supplements und mein Protokoll. Ehrlich und transparent.',
+    text: 'Ich bin Luca, 18, zukünftiger NPC Classic Physique Athlet, und trainiere seit knapp zwei Jahren. Hier dokumentiere ich alles, was ich mache: Training, Ernährung, Supplements und mein Protokoll. Ehrlich und transparent.',
     stats: [['18', 'Jahre'], ['1,89 m', 'Größe'], ['85 kg', 'Gewicht'], ['~2 Jahre', 'Training']]
   },
 
