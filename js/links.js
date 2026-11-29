@@ -10,8 +10,8 @@ window.SITE = {
     { name: 'Instagram', handle: '@luca.gets.shredded', url: 'https://www.instagram.com/luca.gets.shredded' },
     { name: 'YouTube',   handle: '@luca.gets.shredded', url: 'https://www.youtube.com/@luca.gets.shredded' },
     { name: 'TikTok',    handle: '@luca.gets.shredded2', url: 'https://www.tiktok.com/@luca.gets.shredded2' },
-    // Discord: ohne Link wird der Name zum Kopieren angezeigt. Mit Server-Einladung (https://discord.gg/…) wird es ein normaler Link.
-    { name: 'Discord',   handle: 'luca.gets.shredded', url: '', copy: 'luca.gets.shredded' }
+    // Discord: Link zum Profil (Freund hinzufügen). Server-Einladung kommt im Februar dazu.
+    { name: 'Discord',   handle: 'luca.gets.shredded', url: 'https://discord.com/users/1529605837809520890' }
   ],
 
   // Supplements (GN Laboratories) – dose = Dosierung, note = kleiner Hinweis darunter (optional)
