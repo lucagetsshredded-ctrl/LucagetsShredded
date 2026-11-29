@@ -1,0 +1,61 @@
+// Test der Website + Eintrage-Seite gegen den Supabase-Nachbau aus dem Academy-Repo.
+// Start: (im Academy-Repo) tests/reset-db.sh && node tests/fake-supabase.mjs &
+//        dann hier: node tests/e2e.mjs
+import { createRequire } from 'node:module';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const require = createRequire(import.meta.url);
+const { chromium, devices } = require('playwright');
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const API = process.env.API || 'http://localhost:8787';
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
+const srv = http.createServer((req, res) => {
+  let u = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (u === '/') u = '/index.html';
+  const f = path.join(ROOT, u);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  let body = fs.readFileSync(f);
+  if (u === '/js/links.js') body = Buffer.from(body.toString().replace(/url: 'https:\/\/[^']+supabase\.co'/, `url: '${API}'`));
+  if (u === '/js/site.js') body = Buffer.from(body.toString().replace("/^https:\\/\\//.test(u || '')", "/^https?:\\/\\//.test(u || '')"));
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); res.end(body);
+}).listen(8790);
+const BASE = 'http://localhost:8790';
+let fails = 0; const errors = [];
+const check = (c, w) => { console.log((c ? '  ✓ ' : '  ✗ ') + w); if (!c) fails++; };
+const b = await chromium.launch();
+try {
+  const ctx = await b.newContext({ ...devices['iPhone 13'] });
+  const p = await ctx.newPage(); p.on('pageerror', e => errors.push(e.message));
+  p.on('dialog', d => d.accept());
+  const site = await ctx.newPage(); site.on('pageerror', e => errors.push(e.message));
+  await site.goto(BASE); await site.waitForTimeout(800);
+  check(await site.isHidden('#protocols'), 'Website: Protokoll unsichtbar, solange gesperrt');
+  await p.goto(BASE + '/eintragen.html'); await p.waitForSelector('#lf', { state: 'visible' });
+  await p.fill('#le', 'anna@test.de'); await p.fill('#lp', 'annapass123'); await p.click('#lf button'); await p.waitForTimeout(800);
+  check(await p.isVisible('#lf'), 'Klient kommt nicht in die Eintrage-Seite');
+  await p.fill('#le', 'coach@test.de'); await p.fill('#lp', 'coachpass123'); await p.click('#lf button'); await p.waitForSelector('#pr-sub');
+  check((await p.textContent('body')).includes('verborgen'), 'Coach eingeloggt, Protokoll verborgen');
+  await p.fill('#pr-sub', 'BPC-157'); await p.fill('#pr-dose', '250'); await p.fill('#pr-unit', 'mcg'); await p.fill('#pr-cat', 'Peptid');
+  await p.click('[data-act=prot-add]'); await p.waitForTimeout(400);
+  check((await p.textContent('body')).includes('BPC-157 · 250 mcg'), 'Eintrag gespeichert');
+  await p.click('summary'); await p.fill('#pr-imp', '01.11.2026; Testo E; 125; mg; Steroid; Montag\n02.11.2026; BPC-157; 2,5; mg\nkaputt');
+  await p.click('[data-act=prot-imp]'); await p.waitForTimeout(300);
+  check((await p.textContent('#toast')).includes('Zeile 3'), 'Import meldet kaputte Zeile');
+  await p.fill('#pr-imp', '01.11.2026; Testo E; 125; mg; Steroid; Montag\n02.11.2026; BPC-157; 2,5; mg');
+  await p.click('[data-act=prot-imp]'); await p.waitForTimeout(500);
+  check((await p.textContent('body')).includes('Verlauf (3 Einträge)'), 'Import 2 Zeilen');
+  await p.fill('#pr-sub', 'Testo E'); await p.dispatchEvent('#pr-sub', 'change');
+  check(await p.inputValue('#pr-dose') === '125', 'Letzte Dosis vorgeschlagen');
+  await p.click('[data-act=prot-pub]'); await p.waitForTimeout(400);
+  check((await p.textContent('body')).includes('öffentlich sichtbar'), 'Öffentlich geschaltet');
+  check(Math.abs(await p.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Eintrage-Seite passt aufs Handy');
+  await site.reload(); await site.waitForSelector('#protocols:not([hidden])', { timeout: 5000 });
+  const t = await site.textContent('#protocols');
+  check(t.includes('BPC-157') && t.includes('Testo E') && t.includes('250 mcg'), 'Website zeigt Protokoll nach Freischalten');
+  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Website passt aufs Handy');
+  await p.click('[data-act=prot-pub]'); await p.waitForTimeout(400);
+  await site.reload(); await site.waitForTimeout(800);
+  check(await site.isHidden('#protocols'), 'Nach Verbergen wieder unsichtbar');
+  await p.screenshot({ path: process.env.SHOT || '/tmp/eintragen.png', fullPage: true });
+} finally { await b.close(); srv.close(); }
+if (errors.length) console.log('JS-Fehler:', errors);
+console.log(fails || errors.length ? `\n${fails} fehlgeschlagen` : '\nALLE WEBSITE-TESTS BESTANDEN');
+process.exit(fails || errors.length ? 1 : 0);
