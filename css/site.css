@@ -128,3 +128,4 @@ details summary{cursor:pointer}
 .sp b{font-size:13px;line-height:1.25;margin-top:4px}.sp small{color:var(--mut);font-size:11px}
 .sp:hover .spimg,.sp:focus-visible .spimg{border-color:var(--or)}
 .strip{scroll-padding-left:16px}@media(max-width:640px){.hx-cue{display:none}}
+button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:left}.social .cp{display:block;text-align:right}.social small{display:block;font-size:11px;color:var(--or2);text-align:right}

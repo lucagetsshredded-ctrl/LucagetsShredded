@@ -31,7 +31,16 @@
       addEventListener('resize', upd); upd();
     }
     $('claim').textContent = S.claim;
-    $('socials').innerHTML = S.socials.filter(s => safe(s.url)).map(s => `<a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">${ICON[s.name] || ''}<b>${esc(s.name)}</b><span>${esc(s.handle)}</span></a>`).join('');
+    $('socials').innerHTML = S.socials.map(s => safe(s.url)
+      ? `<a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">${ICON[s.name] || ''}<b>${esc(s.name)}</b><span>${esc(s.handle)}</span></a>`
+      : s.copy ? `<button class="social" type="button" data-copy="${esc(s.copy)}">${ICON[s.name] || ''}<b>${esc(s.name)}</b><span><span class="cp">${esc(s.copy)}</span><small>Tippen zum Kopieren</small></span></button>` : '').join('');
+    $('socials').addEventListener('click', async e => {
+      const b = e.target.closest('[data-copy]'); if (!b) return;
+      const sm = b.querySelector('small');
+      try { await navigator.clipboard.writeText(b.dataset.copy); sm.textContent = 'Kopiert ✓ In Discord als Freund hinzufügen'; }
+      catch (err) { sm.textContent = 'Name: ' + b.dataset.copy; }
+      setTimeout(() => { sm.textContent = 'Tippen zum Kopieren'; }, 3500);
+    });
     $('supp-count').textContent = `${S.supplements.length} Supplements`;
     $('strip').innerHTML = S.supplements.map(p => `<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="spimg"><img src="${esc(p.img)}" alt="" loading="lazy"></span><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></a>`).join('');
     fetchProt(1).then(r => { if (r.length) $('tile-prot').hidden = false; });
