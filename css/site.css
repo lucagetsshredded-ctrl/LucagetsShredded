@@ -184,3 +184,15 @@ button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:le
 .hamhead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 4px}
 .hamhead .ptitle{margin:4px 0 0}
 .hamhead img{width:clamp(104px,30vw,190px);height:auto;aspect-ratio:1;border-radius:22px;border:2px solid var(--or);box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(3deg);flex:none}
+/* Was ich gerade mache */
+.phase{margin:26px 0 6px}
+.phase-card{padding:20px;border-left:4px solid var(--or);display:flex;flex-direction:column;gap:6px}
+.phase-card b#phase-title{font-size:26px;font-weight:800;line-height:1.15}
+.phase-card p{color:var(--mut);margin:2px 0 10px}
+.phase-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.phase-meta .stat{background:rgba(255,255,255,.03)}
+.goals{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.goals li{padding-left:24px;position:relative}
+.goals li::before{content:'';position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--or)}
+.goals li.gh{padding:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--or2)}.goals li.gh::before{display:none}
+.phase-meta{grid-template-columns:repeat(3,1fr)}.phase-meta .stat{padding:10px 12px}.phase-meta .stat b{font-size:22px;line-height:1.1}.phase-meta .stat span{font-size:10px;letter-spacing:1px}

@@ -53,6 +53,12 @@
     $('supp-count').textContent = `${S.supplements.length} Supplements`;
     $('supp-cats').textContent = new Set(S.supplements.map(p => p.cat)).size;
     $('about-text').textContent = S.about.text;
+    if (S.phase) {
+      $('phase-title').textContent = S.phase.title; $('phase-text').textContent = S.phase.text;
+      $('phase-meta').innerHTML = [[S.nutrition.kcal.toLocaleString('de-DE'), 'kcal am Tag'], [S.nutrition.p + ' g', 'Protein'], [S.training.days.map(d => d.name).join('/'), 'Split']].map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+      if (S.phase.goals && S.phase.goals.length) { $('phase-goals').innerHTML = '<li class="gh">Meine Ziele</li>' + S.phase.goals.map(g => `<li>${esc(g)}</li>`).join(''); $('phase-goals').hidden = false; }
+      $('phase').hidden = false;
+    }
     $('stats').innerHTML = S.about.stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
     $('train-sum').textContent = `${S.training.days.length} Tage · ${S.training.days.reduce((n, d) => n + d.ex.length, 0)} Übungen mit Sätzen und Wiederholungen`;
     $('food-sum').textContent = `${S.nutrition.kcal.toLocaleString('de-DE')} kcal · ${S.nutrition.p} g Protein · ${S.nutrition.meals.length} Mahlzeiten`;

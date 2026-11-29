@@ -44,6 +44,13 @@ window.SITE = {
     stats: [['18', 'Jahre'], ['1,89 m', 'Größe'], ['85 kg', 'Gewicht'], ['~2 Jahre', 'Training']]
   },
 
+  // Was ich gerade mache + meine Ziele (goals leer = wird nicht angezeigt)
+  phase: {
+    title: 'Reverse-Diät & Aufbau',
+    text: 'Nach meiner Diät fahre ich die Kalorien jetzt Schritt für Schritt wieder hoch. Das Ziel: Muskeln aufbauen und dabei so wenig Fett wie möglich zulegen.',
+    goals: []
+  },
+
   // Mein Training (Push/Pull) – Übung, Sätze, Wiederholungen
   training: {
     note: 'Mein aktueller Push/Pull-Split mit allen Übungen, Sätzen und Wiederholungen.',
