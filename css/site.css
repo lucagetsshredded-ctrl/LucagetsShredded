@@ -245,3 +245,31 @@ button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:le
 @media(max-width:400px){.micro{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.stat::after{display:none}}
 .phase-meta .stat span{letter-spacing:.4px;font-size:9.5px;overflow-wrap:anywhere;hyphens:auto}.phase-meta .stat{padding:10px 10px}
+
+/* Übungs-Animationen */
+.exhint{margin:0 0 12px}
+.tday li .exbtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.tday li .exbtn span{text-decoration:underline;text-decoration-color:rgba(255,138,31,.45);text-underline-offset:4px}
+.tday li .exbtn i{font-style:normal;font-size:10px;color:var(--or2);border:1px solid rgba(232,80,14,.6);border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center;flex:none}
+.tday li .exbtn:hover span,.tday li .exbtn:focus-visible span{color:var(--or2)}
+.tday li .exbtn:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:6px}
+.exm{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));animation:exfade .2s ease-out}
+.exm-box{position:relative;width:min(440px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid rgba(232,80,14,.5);border-radius:18px;padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.exm-box h2{margin:2px 40px 10px 0;font-size:22px;font-weight:800;line-height:1.2}
+.exm-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0b0b0d;color:var(--tx);font-size:22px;line-height:1;cursor:pointer}
+.exsvg{display:block;width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,#18181c,#0b0b0d 70%);border-radius:14px;border:1px solid var(--line)}
+.extips{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.extips li{position:relative;padding-left:22px;font-size:14px;line-height:1.4}
+.extips li::before{content:'';position:absolute;left:4px;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--or)}
+@keyframes exfade{from{opacity:0}to{opacity:1}}
+/* Figur + Geräte */
+.exsvg .lm{fill:none;stroke:#ececec;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.exsvg .lb{fill:none;stroke:#4a4a53;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.exsvg .tr{stroke:#ececec;stroke-width:13;stroke-linecap:round}
+.exsvg .tf,.exsvg .hd{fill:#ececec}.exsvg .ac{fill:var(--or)}
+.exsvg .eq{fill:#2a2a31}.exsvg .eqm{fill:var(--or2);stroke:var(--or2)}
+.exsvg .eqbar{stroke:#3d3d47;stroke-width:7;stroke-linecap:round}
+.exsvg .cab{stroke:var(--or2);stroke-width:1.6}
+.exsvg .rail{stroke:#2e2e36;stroke-width:3;stroke-dasharray:4 4}
+.exsvg .fl{stroke:#2a2a30;stroke-width:2}
+.exsvg .pl{fill:#1b1b20;stroke:var(--or2);stroke-width:3}.exsvg .pc{fill:var(--or2)}

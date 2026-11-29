@@ -41,6 +41,14 @@ try {
   await site.click('a.tile[href="training"]'); await site.waitForSelector('.tday');
   check((await site.$$('.tday')).length === 2 && (await site.textContent('#tdays')).includes('Smith Bankdrücken'), 'Training: Push + Pull');
   check((await site.$$('.twd')).length === 7 && (await site.textContent('#tweek')).replace(/\s+/g, '').includes('MoPushDiPullMiRestDoPushFrPullSaRestSoRest'), 'Training: feste Trainingswoche Mo–So');
+  check((await site.$$('.exbtn')).length === 17, 'Training: alle 17 Übungen haben eine Animation');
+  await site.click('.exbtn[data-ex="Smith Kniebeugen"]'); await site.waitForSelector('#exm:not([hidden])');
+  const f1 = await site.innerHTML('#exm-svg'); await site.waitForTimeout(700); const f2 = await site.innerHTML('#exm-svg');
+  check(f1.length > 200 && f1 !== f2 && (await site.textContent('#exm')).includes('Knie folgen den Zehen'), 'Animation läuft + Ausführungstipps');
+  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Animationsfenster passt aufs Handy');
+  await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-anim.png') });
+  await site.keyboard.press('Escape'); await site.waitForTimeout(200);
+  check(await site.isHidden('#exm'), 'Animationsfenster schließt');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Training passt aufs Handy');
   await site.goto(BASE); await site.click('a.tile[href="ernaehrung"]'); await site.waitForSelector('.meal');
   check(/^0/.test((await site.textContent('#macros .stat b')).trim()) || (await site.$$('#macros .hud-on')).length > 0, 'HUD: Zahlen starten bei 0 und zählen hoch');
