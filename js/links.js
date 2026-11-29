@@ -8,9 +8,9 @@ window.SITE = {
   // Social Media (komplette Adresse mit https://)
   socials: [
     { name: 'Instagram', handle: '@luca.gets.shredded', url: 'https://www.instagram.com/luca.gets.shredded' },
-    { name: 'YouTube',   handle: '', url: '' },
-    { name: 'TikTok',    handle: '', url: '' },
-    { name: 'Discord',   handle: '', url: '' }
+    { name: 'YouTube',   handle: '@luca.gets.shredded', url: 'https://www.youtube.com/@luca.gets.shredded' },
+    { name: 'TikTok',    handle: '@luca.gets.shredded2', url: 'https://www.tiktok.com/@luca.gets.shredded2' },
+    { name: 'Discord',   handle: '', url: '' }   // fehlt noch: gültiger Einladungslink (z. B. https://discord.gg/abc123)
   ],
 
   // Supplements (GN Laboratories)
