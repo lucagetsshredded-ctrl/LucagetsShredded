@@ -28,11 +28,11 @@
     return `<div class="hudhead"><span>Mikronährstoffe pro Tag</span><i></i></div><div class="micro">${N.micros.map(([n, v, u]) => `<div class="stat mstat"><b>ca. ${Number(v).toLocaleString('de-DE')} ${esc(u)}</b><span>${esc(n)}</span></div>`).join('')}</div>${N.microNote ? `<p class="muted small">${esc(N.microNote)}</p>` : ''}`;
   }
 
-  // HUD-Effekt: Zahlen zählen von 0 hoch, Text „entschlüsselt“ sich, sobald die Kachel ins Bild scrollt
+  // Zahlen zählen von 0 hoch, sobald die Kachel ins Bild scrollt
   function hud() {
     const els = [...document.querySelectorAll('.stat b')];
     if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ease = t => 1 - Math.pow(1 - t, 3), GLYPHS = '01<>/#%&*+=ABCDEFX';
+    const ease = t => 1 - Math.pow(1 - t, 3);
     const run = el => {
       const final = el.dataset.v, card = el.closest('.stat'); card.classList.add('hud-on');
       const m = final.match(/\d[\d.,]*/), t0 = performance.now(), dur = 1300 + Math.random() * 400;
@@ -45,14 +45,7 @@
           if (p < 1) requestAnimationFrame(step); else { el.textContent = final; card.classList.add('hud-done'); }
         };
         requestAnimationFrame(step);
-      } else {
-        const step = now => {
-          const p = Math.min(1, (now - t0) / 900), n = Math.floor(final.length * p);
-          el.textContent = final.slice(0, n) + [...final.slice(n)].map(c => c === ' ' || c === '/' ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
-          if (p < 1) requestAnimationFrame(step); else { el.textContent = final; card.classList.add('hud-done'); }
-        };
-        requestAnimationFrame(step);
-      }
+      } else { el.textContent = final; card.classList.add('hud-done'); }
     };
     // Die echte Zahl bleibt im Text, bis die Kachel fast im Bild ist (wichtig für Google und für alle, die nicht scrollen).
     // Kurz davor springt sie auf 0, und sobald sie sichtbar ist, zählt sie hoch.
@@ -191,8 +184,25 @@
     $('pr-stack').innerHTML = cats.map(c => `<h3 class="h3">${esc(plural[c] || c)}</h3><div class="stack">${Object.entries(stack).filter(([, s]) => s.cat === c).sort((a, b) => b[1].last.localeCompare(a[1].last)).map(([n, s]) => {
       const lo = Math.min(...s.doses), hi = Math.max(...s.doses), active = s.last >= since;
       const range = s.doses.length ? (lo === hi ? fmt(lo) : `${fmt(lo)}–${fmt(hi)}`) + ' ' + s.unit : '–';
-      return `<div class="card srow"><div class="stop"><b>${esc(n)}</b><span class="badge${active ? ' on' : ''}">${active ? 'Aktuell' : 'Abgeschlossen'}</span></div><dl><div><dt>Zeitraum</dt><dd>${dmy(s.first)} – ${active ? 'heute' : dmy(s.last)}</dd></div><div><dt>Dosis</dt><dd>${esc(range)}</dd></div><div><dt>Letzte</dt><dd>${esc(dose(s.cur) || '–')}</dd></div><div><dt>Einträge</dt><dd>${s.n}</dd></div></dl></div>`;
+      return `<button type="button" class="card srow" data-sub="${esc(n)}"><div class="stop"><b>${esc(n)}</b><span class="badge${active ? ' on' : ''}">${active ? 'Aktuell' : 'Abgeschlossen'}</span></div><dl><div><dt>Zeitraum</dt><dd>${dmy(s.first)} – ${active ? 'heute' : dmy(s.last)}</dd></div><div><dt>Dosis</dt><dd>${esc(range)}</dd></div><div><dt>Letzte</dt><dd>${esc(dose(s.cur) || '–')}</dd></div><div><dt>Einträge</dt><dd>${s.n}</dd></div></dl><span class="more">Alle Einträge & Infos ansehen →</span></button>`;
     }).join('')}</div>`).join('');
+    // Fenster: alle Einträge einer Substanz + Kurzinfo zu Wirkung und Nebenwirkungen
+    if (!$('sm')) document.body.insertAdjacentHTML('beforeend', `<div class="exm" id="sm" hidden role="dialog" aria-modal="true" aria-labelledby="sm-t"><div class="exm-box sm-box"><button type="button" class="exm-x" id="sm-x" aria-label="Schließen">×</button><span class="kicker" id="sm-k"></span><h2 id="sm-t"></h2><div id="sm-body"></div></div></div>`);
+    let smLast = null;
+    const smClose = () => { $('sm').hidden = true; document.body.style.overflow = ''; if (smLast) smLast.focus(); };
+    const smOpen = btn => {
+      const n = btn.dataset.sub, st = stack[n], info = (window.PROTOCOL_INFO || {})[n], list = rows.filter(e => e.substance === n); smLast = btn;
+      $('sm-t').textContent = n; $('sm-k').textContent = `${st.cat} · ${list.length} Einträge · ${dmy(st.first)} – ${dmy(st.last)}`;
+      const li = a => `<ul class="extips">${a.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+      const infoHTML = info ? `<div class="sminfo"><p>${esc(info.what)}</p><h3 class="h4">Hauptwirkung</h3>${li(info.main)}<h3 class="h4">Mögliche Nebenwirkungen</h3>${li(info.side)}<p class="muted small"><b>Rechtlich:</b> ${esc(info.legal)}</p><p class="muted small">Allgemeine Infos, keine Empfehlung und kein Ersatz für einen Arzt.</p></div>` : '';
+      const byCycle = list.reduce((m, e) => { const k = e.note || ''; (m[k] = m[k] || []).push(e); return m; }, {});
+      const logHTML = Object.entries(byCycle).map(([k, es]) => `${k ? `<h3 class="h4">${esc(k)}</h3>` : ''}<ul class="smlog">${es.map(e => `<li><span>${DAYS[new Date(e.day + 'T12:00').getDay()]} ${dmy(e.day)}</span><b>${esc(dose(e) || '–')}</b></li>`).join('')}</ul>`).join('');
+      $('sm-body').innerHTML = infoHTML + `<h3 class="h4" style="margin-top:16px">Alle Einträge meines Hamsters</h3>` + logHTML;
+      $('sm').hidden = false; document.body.style.overflow = 'hidden'; $('sm-x').focus(); $('sm').querySelector('.exm-box').scrollTop = 0;
+    };
+    $('pr-stack').addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (b) smOpen(b); });
+    $('sm').addEventListener('click', e => { if (e.target.id === 'sm' || e.target.id === 'sm-x') smClose(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sm').hidden) smClose(); });
     $('pr-cur').innerHTML = Object.entries(cur).map(([n, c]) => `<div class="card mini"><span class="cat">${esc(c.last.category || '')}</span><b>${esc(n)}</b><span class="big">${esc(dose(c.last))}</span><span class="muted">${c.days.size} von 14 Tagen · seit ${dmy(first[n])}</span></div>`).join('') || '<p class="sub">In den letzten 14 Tagen nichts eingetragen.</p>';
     // Diagramm je Substanz (Tagesdosis der letzten 90 Tage)
     const subs = [...new Set(rows.map(e => e.substance))].sort((a, b) => a.localeCompare(b, 'de'));

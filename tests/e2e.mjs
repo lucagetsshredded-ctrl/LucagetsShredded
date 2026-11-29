@@ -70,6 +70,13 @@ try {
   await site.goto(BASE + '/protokoll.html'); await site.waitForTimeout(800);
   await site.waitForSelector('#protocols:not([hidden])', { timeout: 5000 }); const ps = await site.textContent('#pr-stack');
   check(ps.includes('Steroide') && ps.includes('Peptide') && ps.includes('Testosteron Propionat') && ps.includes('Retatrutide') && ps.includes('GHK-Cu') && ps.includes('10.5.2026'), 'Stack-Seite zeigt Steroide + Peptide mit Daten');
+  await site.click('[data-sub="Testosteron Propionat"]'); await site.waitForSelector('#sm:not([hidden])');
+  const smt = await site.textContent('#sm');
+  check(smt.includes('Hauptwirkung') && smt.includes('Nebenwirkungen') && smt.includes('21.11.2026') && smt.includes('40 mg'), 'Wirkstoff antippen: alle Einträge mit Datum + Wirkung/Nebenwirkungen');
+  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Wirkstoff-Fenster passt aufs Handy');
+  await site.waitForTimeout(500); await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-wirkstoff.png') });
+  await site.keyboard.press('Escape'); await site.waitForTimeout(200);
+  check(await site.isHidden('#sm'), 'Wirkstoff-Fenster schließt');
   check(await site.$eval('.hamhead img', i => i.naturalWidth > 0) && (await site.textContent('h1')).includes('Hamsters'), 'Hamster-Bild + Titel');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Stack-Seite passt aufs Handy');
   await site.screenshot({ path: '/tmp/claude-0/-home-user-get-shredded-academy/de869c92-b101-5da4-8e67-beb8250df021/scratchpad/stack.png', fullPage: true });
