@@ -28,7 +28,7 @@ try {
   p.on('dialog', d => d.accept());
   const site = await ctx.newPage(); site.on('pageerror', e => errors.push(e.message));
   await site.goto(BASE); await site.waitForTimeout(800);
-  check(await site.isVisible('#tile-prot') && (await site.textContent('#tile-prot')).includes('Mein Stack'), 'Startseite: Stack-Kachel (Steroide & Peptide) sichtbar');
+  check(await site.isVisible('#tile-prot') && (await site.textContent('#tile-prot')).includes('Hamsters'), 'Startseite: Stack-Kachel (Steroide & Peptide) sichtbar');
   check(!(await site.textContent('body')).includes('Coaching'), 'Startseite: kein Coaching erwähnt');
   check(await site.$eval('.hx-img', i => i.naturalWidth > 0) && (await site.textContent('.hx-title')).includes('SHREDDED'), 'Hero-Foto und Titel geladen');
   check(await site.$$eval('.ba img', a => a.length) === 2, 'Vorher/Heute-Bilder da');
@@ -56,6 +56,7 @@ try {
   await site.goto(BASE + '/protokoll.html'); await site.waitForTimeout(800);
   await site.waitForSelector('#protocols:not([hidden])', { timeout: 5000 }); const ps = await site.textContent('#pr-stack');
   check(ps.includes('Steroide') && ps.includes('Peptide') && ps.includes('Testosteron Propionat') && ps.includes('Retatrutide') && ps.includes('GHK-Cu') && ps.includes('10.5.2026'), 'Stack-Seite zeigt Steroide + Peptide mit Daten');
+  check(await site.$eval('.hamhead img', i => i.naturalWidth > 0) && (await site.textContent('h1')).includes('Hamsters'), 'Hamster-Bild + Titel');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Stack-Seite passt aufs Handy');
   await site.screenshot({ path: '/tmp/claude-0/-home-user-get-shredded-academy/de869c92-b101-5da4-8e67-beb8250df021/scratchpad/stack.png', fullPage: true });
   await p.goto(BASE + '/eintragen.html'); await p.waitForSelector('#lf', { state: 'visible' });
