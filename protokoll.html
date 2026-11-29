@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+<title>Mein Protokoll – Luca Gets Shredded</title>
+<meta name="description" content="Lucas komplettes Protokoll: jeden Tag dokumentiert.">
+</head>
+<body data-page="prot">
+<main class="wrap">
+  <header class="pagehead"><a href="./" class="back">← Luca Gets Shredded</a><img src="img/logo-mark.svg" alt="" width="64" height="20"></header>
+  <p class="sub" id="prot-off">Das Protokoll ist gerade nicht öffentlich.</p>
+  <section id="protocols" hidden>
+    <h1 class="ptitle">Mein Protokoll</h1>
+    <p class="sub">Alles, was ich nehme, jeden Tag dokumentiert. Transparent, ohne Geheimnisse.</p>
+    <div class="card warn"><b>Wichtig:</b> Das ist mein persönliches Tagebuch, keine Empfehlung und keine Anleitung. Ich verkaufe nichts davon und nenne keine Bezugsquellen. Alles, was in deinen Körper kommt, gehört mit einem Arzt besprochen.</div>
+    <h3 class="h3">Aktuell (letzte 14 Tage)</h3>
+    <div class="pgrid cur" id="pr-cur"></div>
+    <h3 class="h3">Verlauf</h3>
+    <div class="card"><label class="fl">Substanz<select id="pr-sel"></select></label><div id="pr-chart" class="chart"></div><p class="sub" id="pr-chart-sub"></p></div>
+    <h3 class="h3">Tagebuch</h3>
+    <div id="pr-log"></div>
+    <button class="btn sec" id="pr-more" hidden>Ältere Tage anzeigen</button>
+  </section>
+  <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><span>© <span class="yr"></span> Luca Gets Shredded</span></footer>
+</main>
+<script src="js/links.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,25 +1,52 @@
 'use strict';
 (() => {
-  const S = window.SITE, $ = id => document.getElementById(id);
+  const S = window.SITE, $ = id => document.getElementById(id), page = document.body.dataset.page;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const safe = u => /^https:\/\//.test(u || '');
-  $('claim').textContent = S.claim;
-  $('socials').innerHTML = S.socials.filter(s => safe(s.url)).map(s => `<a class="social" href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b><span>${esc(s.handle)}</span></a>`).join('');
-  if (safe(S.coachingFormUrl)) $('apply').href = S.coachingFormUrl; else $('apply').remove();
-  $('login').href = S.academyUrl;
-  if (S.discountCode) $('code').innerHTML = `Rabattcode bei GN: <b>${esc(S.discountCode)}</b>`; else $('code').remove();
-  $('supps').innerHTML = S.supplements.map(p => `<a class="card prod" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="pimg"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div><b>${esc(p.name)}</b><span class="go">Ansehen ↗</span></a>`).join('');
-  loadProtocols();
+  document.querySelectorAll('.yr').forEach(e => e.textContent = new Date().getFullYear());
+
+  // Protokoll-Daten (nur lesbar, wenn Luca es freigeschaltet hat)
+  async function fetchProt(limit) {
+    const api = S.protocolApi; if (!api || !safe(api.url)) return [];
+    try {
+      const r = await fetch(`${api.url}/rest/v1/protocol_log?select=day,substance,category,dose,unit,note&order=day.desc,id.desc&limit=${limit}`, { headers: { apikey: api.key, Authorization: 'Bearer ' + api.key } });
+      if (!r.ok) return []; const j = await r.json(); return Array.isArray(j) ? j : [];
+    } catch (e) { return []; }
+  }
+
+  const ICON = {
+    Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>',
+    YouTube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+    TikTok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 3c.5 3 2.5 4.8 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    Discord: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5C8 5.5 10 5 12 5s4 .5 6 1.5c1.6 2.6 2.4 5.4 2.2 9.2-1.7 1.3-3.3 2-4.9 2.3l-1-1.7M6 6.5c-1.6 2.6-2.4 5.4-2.2 9.2 1.7 1.3 3.3 2 4.9 2.3l1-1.7M7.5 15.5c3 1.4 6 1.4 9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.3" cy="11.5" r="1.3" fill="currentColor"/><circle cx="14.7" cy="11.5" r="1.3" fill="currentColor"/></svg>'
+  };
+
+  if (page === 'home') {
+    $('claim').textContent = S.claim;
+    $('socials').innerHTML = S.socials.filter(s => safe(s.url)).map(s => `<a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">${ICON[s.name] || ''}<b>${esc(s.name)}</b><span>${esc(s.handle)}</span></a>`).join('');
+    $('supp-count').textContent = `${S.supplements.length} Produkte in ${new Set(S.supplements.map(p => p.cat)).size} Kategorien`;
+    fetchProt(1).then(r => { if (r.length) $('tile-prot').hidden = false; });
+  }
+
+  if (page === 'supps') {
+    if (S.discountCode) $('code').innerHTML = `Mit meinem Code sparst du bei GN: <b>${esc(S.discountCode)}</b>`; else $('code').remove();
+    const cats = S.supplementCategories.filter(c => S.supplements.some(p => p.cat === c));
+    let cur = 'Alle';
+    const draw = () => {
+      $('chips').innerHTML = ['Alle', ...cats].map(c => `<button class="chip" aria-pressed="${c === cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+      $('supps').innerHTML = cats.filter(c => cur === 'Alle' || c === cur).map(c => `<h2 class="sec">${esc(c)}</h2><div class="pgrid">${S.supplements.filter(p => p.cat === c).map(p => `<a class="card prod" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="pimg"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div><b>${esc(p.name)}</b><span class="go">Ansehen ↗</span></a>`).join('')}</div>`).join('');
+    };
+    $('chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cur = b.dataset.c; draw(); });
+    draw();
+  }
+
+  if (page === 'prot') loadProtocols();
 
   // ---------- Protokoll ----------
   async function loadProtocols() {
-    const api = S.protocolApi; if (!api || !safe(api.url)) return;
-    let rows;
-    try {
-      const r = await fetch(`${api.url}/rest/v1/protocol_log?select=day,substance,category,dose,unit,note&order=day.desc,id.desc&limit=5000`, { headers: { apikey: api.key, Authorization: 'Bearer ' + api.key } });
-      if (!r.ok) return; rows = await r.json();
-    } catch (e) { return; }
+    const rows = await fetchProt(5000);
     if (!Array.isArray(rows) || !rows.length) return;      // gesperrt oder leer -> Bereich bleibt unsichtbar
+    if ($('prot-off')) $('prot-off').remove();
     const fmt = (n, d) => (+n).toLocaleString('de-DE', { maximumFractionDigits: d == null ? 3 : d });
     const dmy = d => new Date(d + 'T12:00').toLocaleDateString('de-DE');
     const DAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -57,5 +84,4 @@
     $('pr-more').addEventListener('click', more); more();
     $('protocols').hidden = false;
   }
-  $('yr').textContent = new Date().getFullYear();
 })();

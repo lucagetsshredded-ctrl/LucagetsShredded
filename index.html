@@ -4,55 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<title>Luca Gets Shredded</title>
-<meta name="description" content="Luca Gets Shredded: Bodybuilding, Protokolle, Supplements und 1:1 Coaching in der Get Shredded Academy.">
 <link rel="icon" href="img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="css/site.css">
+<title>Luca Gets Shredded</title>
+<meta name="description" content="Luca Gets Shredded: Bodybuilding, Supplements und mein komplettes Protokoll.">
 </head>
-<body>
+<body data-page="home">
 <main class="wrap">
   <header class="hero">
-    <img src="img/logo-mark.svg" alt="" width="120" height="37">
-    <h1>LUCA GETS SHREDDED</h1>
+    <img class="logo" src="img/logo-lgs.svg" alt="Luca Gets Shredded" width="420" height="117">
     <p id="claim"></p>
-    <div class="socials" id="socials"></div>
   </header>
-
-  <section class="card coach">
-    <span class="kicker">1:1 Coaching</span>
-    <h2>Get Shredded Academy</h2>
-    <p>Individueller Trainings- und Ernährungsplan, wöchentliche Check-ins, Blutbild-Tracking und direkter Draht zu mir. Alles in einer App.</p>
-    <div class="btns">
-      <a class="btn" id="apply" target="_blank" rel="noopener">Jetzt fürs Coaching bewerben</a>
-      <a class="btn sec" id="login">Klienten-Login</a>
-    </div>
+  <nav class="socials" id="socials" aria-label="Social Media"></nav>
+  <section class="tiles" aria-label="Bereiche">
+    <a class="tile" href="supplements.html"><span class="kicker">GN Laboratories</span><b>Meine Supplements</b><span class="muted" id="supp-count"></span><span class="go">Ansehen →</span></a>
+    <a class="tile" href="protokoll.html" id="tile-prot" hidden><span class="kicker">Transparent</span><b>Mein Protokoll</b><span class="muted">Alles, was ich nehme. Jeden Tag dokumentiert.</span><span class="go">Ansehen →</span></a>
   </section>
-
-  <section>
-    <h2 class="sec">Meine Supplements</h2>
-    <p class="sub">Was ich selbst täglich nehme. Alles von GN Laboratories.</p>
-    <div class="code" id="code"></div>
-    <div class="pgrid" id="supps"></div>
-  </section>
-
-  <section id="protocols" hidden>
-    <h2 class="sec">Mein Protokoll</h2>
-    <p class="sub">Alles, was ich nehme, jeden Tag dokumentiert. Transparent, ohne Geheimnisse.</p>
-    <div class="card warn"><b>Wichtig:</b> Das ist mein persönliches Tagebuch, keine Empfehlung und keine Anleitung. Ich verkaufe nichts davon und nenne keine Bezugsquellen. Alles, was in deinen Körper kommt, gehört mit einem Arzt besprochen.</div>
-    <h3 class="h3">Aktuell (letzte 14 Tage)</h3>
-    <div class="pgrid cur" id="pr-cur"></div>
-    <h3 class="h3">Verlauf</h3>
-    <div class="card"><label class="fl">Substanz<select id="pr-sel"></select></label><div id="pr-chart" class="chart"></div><p class="sub" id="pr-chart-sub"></p></div>
-    <h3 class="h3">Tagebuch</h3>
-    <div id="pr-log"></div>
-    <button class="btn sec" id="pr-more" hidden>Ältere Tage anzeigen</button>
-  </section>
-
-  <footer>
-    <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
-    <span>© <span id="yr"></span> Luca Gets Shredded</span>
-  </footer>
+  <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><span>© <span class="yr"></span> Luca Gets Shredded</span></footer>
 </main>
 <script src="js/links.js"></script>
 <script src="js/site.js"></script>
