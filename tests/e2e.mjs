@@ -36,7 +36,7 @@ try {
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-start.png'), fullPage: true });
   check((await site.$$('.prod, .sp, .pimg')).length === 0, 'Startseite: keine Produktbilder');
   check((await site.textContent('a.tile.big')).includes('18 Supplements in 6 Kategorien'), 'Startseite: Stack-Kachel');
-  check(await site.isVisible('#phase') && (await site.textContent('#phase')).includes('Reverse-Diät') && (await site.textContent('#phase')).includes('kcal am Tag'), 'Startseite: Was ich gerade mache');
+  check(await site.isVisible('#phase') && (await site.textContent('#phase')).includes('Reverse-Diät') && (await site.textContent('#phase')).includes('kcal am Tag') && (await site.textContent('#phase-goals')).includes('Classic Physique'), 'Startseite: Was ich gerade mache + Ziele');
   check((await site.textContent('#stats')).includes('1,89 m') && (await site.textContent('#stats')).includes('85 kg'), 'Über mich mit Zahlen');
   await site.click('a.tile[href="training"]'); await site.waitForSelector('.tday');
   check((await site.$$('.tday')).length === 2 && (await site.textContent('#tdays')).includes('Smith Bankdrücken'), 'Training: Push + Pull');
