@@ -70,7 +70,11 @@ window.SITE = {
 
   // Meine Ernährung
   nutrition: {
-    kcal: 2664, p: 176, c: 374, f: 48, water: '6 Liter',
+    kcal: 2664, p: 176, c: 374, f: 48, fiber: 24, water: '6 Liter',
+    // Mikronährstoffe pro Tag (Richtwerte, aus dem Plan berechnet, Trainingstag, ohne Supplements).
+    // Hast du genaue Werte aus deiner Tracking-App? Einfach hier die Zahlen ersetzen.
+    micros: [['Calcium', 730, 'mg'], ['Magnesium', 350, 'mg'], ['Kalium', 2850, 'mg'], ['Eisen', 11, 'mg'], ['Zink', 10, 'mg'], ['Vitamin C', 80, 'mg']],
+    microNote: 'Richtwerte pro Tag, aus meinem Plan berechnet (Trainingstag, ohne Supplements).',
     meals: [
       { name: 'Meal 1', time: '10:00', items: ['30 g GN 100% Dairy Whey', '150 g Beerenmix (TK-Obst nach Wahl)'] },
       { name: 'Meal 2', time: '14:00', items: ['215 g Basmati-Reis (roh)', '150 g Hähnchenbrust (roh)', '200 g Gemüsemix (TK)', '10 g Olivenöl, kalt drüber', '2 Eier (M)'], note: 'Rest Days: 200 g Kartoffeln dazu' },

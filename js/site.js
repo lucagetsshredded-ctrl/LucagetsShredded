@@ -23,6 +23,49 @@
     return out.sort((a, b) => b.day.localeCompare(a.day)).slice(0, limit);
   }
 
+  // Mikronährstoffe als HUD-Raster
+  function microHTML(N) {
+    return `<div class="hudhead"><span>Mikronährstoffe pro Tag</span><i></i></div><div class="micro">${N.micros.map(([n, v, u]) => `<div class="stat mstat"><b>ca. ${Number(v).toLocaleString('de-DE')} ${esc(u)}</b><span>${esc(n)}</span></div>`).join('')}</div>${N.microNote ? `<p class="muted small">${esc(N.microNote)}</p>` : ''}`;
+  }
+
+  // HUD-Effekt: Zahlen zählen von 0 hoch, Text „entschlüsselt“ sich, sobald die Kachel ins Bild scrollt
+  function hud() {
+    const els = [...document.querySelectorAll('.stat b')];
+    if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ease = t => 1 - Math.pow(1 - t, 3), GLYPHS = '01<>/#%&*+=ABCDEFX';
+    const run = el => {
+      const final = el.dataset.v, card = el.closest('.stat'); card.classList.add('hud-on');
+      const m = final.match(/\d[\d.,]*/), t0 = performance.now(), dur = 1300 + Math.random() * 400;
+      if (m) {
+        const raw = m[0], dec = raw.includes(',') ? raw.split(',')[1].length : 0, val = parseFloat(raw.replace(/\./g, '').replace(',', '.'));
+        const pre = final.slice(0, m.index), post = final.slice(m.index + raw.length), group = raw.includes('.');
+        const step = now => {
+          const p = Math.min(1, (now - t0) / dur), v = val * ease(p);
+          el.textContent = pre + v.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: group }) + post;
+          if (p < 1) requestAnimationFrame(step); else { el.textContent = final; card.classList.add('hud-done'); }
+        };
+        requestAnimationFrame(step);
+      } else {
+        const step = now => {
+          const p = Math.min(1, (now - t0) / 900), n = Math.floor(final.length * p);
+          el.textContent = final.slice(0, n) + [...final.slice(n)].map(c => c === ' ' || c === '/' ? c : GLYPHS[Math.random() * GLYPHS.length | 0]).join('');
+          if (p < 1) requestAnimationFrame(step); else { el.textContent = final; card.classList.add('hud-done'); }
+        };
+        requestAnimationFrame(step);
+      }
+    };
+    // Die echte Zahl bleibt im Text, bis die Kachel fast im Bild ist (wichtig für Google und für alle, die nicht scrollen).
+    // Kurz davor springt sie auf 0, und sobald sie sichtbar ist, zählt sie hoch.
+    const zero = el => { if (el.dataset.z) return; el.dataset.z = 1; const t = el.dataset.v, m = t.match(/\d[\d.,]*/); if (m) el.textContent = t.slice(0, m.index) + m[0].replace(/\d/g, '0') + t.slice(m.index + m[0].length); };
+    const pre = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pre.unobserve(e.target); zero(e.target); } }), { rootMargin: '0px 0px 250px 0px' });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); zero(e.target); setTimeout(() => run(e.target), (+e.target.dataset.i || 0) * 90); } }), { threshold: .6 });
+    els.forEach(el => {
+      el.dataset.v = el.textContent;
+      const sib = [...el.closest('.stat').parentElement.children]; el.dataset.i = sib.indexOf(el.closest('.stat'));
+      pre.observe(el); io.observe(el);
+    });
+  }
+
   const ICON = {
     Instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>',
     YouTube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
@@ -55,7 +98,9 @@
     $('about-text').textContent = S.about.text;
     if (S.phase) {
       $('phase-title').textContent = S.phase.title; $('phase-text').textContent = S.phase.text;
-      $('phase-meta').innerHTML = [[S.nutrition.kcal.toLocaleString('de-DE'), 'kcal am Tag'], [S.nutrition.p + ' g', 'Protein'], [S.training.days.map(d => d.name).join('/'), 'Split']].map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+      const N = S.nutrition;
+      $('phase-meta').innerHTML = [[N.kcal.toLocaleString('de-DE'), 'kcal am Tag'], [N.p + ' g', 'Protein'], [N.c + ' g', 'Kohlenhydrate'], [N.f + ' g', 'Fett'], N.fiber ? [N.fiber + ' g', 'Ballaststoffe'] : null, [S.training.days.map(d => d.name).join('/'), 'Split']].filter(Boolean).map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+      if (N.micros && N.micros.length) { $('phase-micro').innerHTML = microHTML(N); $('phase-micro').hidden = false; }
       if (S.phase.goals && S.phase.goals.length) { $('phase-goals').innerHTML = '<li class="gh">Meine Ziele in diesem Aufbau</li>' + S.phase.goals.map((g, i) => `<li><span class="gn">${i + 1}</span>${esc(g)}</li>`).join(''); $('phase-goals').hidden = false; }
       if (S.phase.bigGoal) { $('phase-big').innerHTML = `<span class="kicker">Mein großes Ziel</span><b>${esc(S.phase.bigGoal)}</b><span class="muted">Langfristig, nicht direkt nach diesem Aufbau.</span>`; $('phase-big').hidden = false; }
       $('phase').hidden = false;
@@ -78,7 +123,8 @@
 
   if (page === 'food') {
     const N = S.nutrition;
-    $('macros').innerHTML = [[N.kcal.toLocaleString('de-DE'), 'kcal'], [N.p + ' g', 'Protein'], [N.c + ' g', 'Kohlenhydrate'], [N.f + ' g', 'Fett'], [N.water, 'Wasser']].map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+    $('macros').innerHTML = [[N.kcal.toLocaleString('de-DE'), 'kcal'], [N.p + ' g', 'Protein'], [N.c + ' g', 'Kohlenhydrate'], [N.f + ' g', 'Fett'], N.fiber ? [N.fiber + ' g', 'Ballaststoffe'] : null, [N.water, 'Wasser']].filter(Boolean).map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+    if (N.micros && N.micros.length && $('micros')) { $('micros').innerHTML = microHTML(N); $('micros').hidden = false; }
     $('meals').innerHTML = N.meals.map(m => `<section class="card meal">${m.time ? `<span class="mtime">ca. ${esc(m.time)} Uhr</span>` : ''}<h2>${esc(m.name)}</h2><ul>${m.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${m.note ? `<p class="muted">${esc(m.note)}</p>` : ''}</section>`).join('');
   }
 
@@ -95,6 +141,7 @@
   }
 
   if (page === 'prot') loadProtocols();
+  hud();
 
   // ---------- Protokoll ----------
   async function loadProtocols() {
