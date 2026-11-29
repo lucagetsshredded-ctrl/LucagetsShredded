@@ -48,12 +48,16 @@ window.SITE = {
   phase: {
     title: 'Aufbau: Reverse-Diät',
     text: 'Ich bin im Aufbau, gerade am Anfang davon: in der Reverse-Diät. Nach meiner Diät fahre ich die Kalorien Schritt für Schritt wieder hoch, damit ich Muskeln aufbaue und dabei so wenig Fett wie möglich zulege.',
-    goals: ['In diesem Aufbau die 95 kg knacken', 'Danach auf 8 % Körperfett runterdiäten', 'Auf die Bühne als NPC Classic Physique Athlet']
+    goals: ['In diesem Aufbau die 95 kg knacken', 'Danach auf 8 % Körperfett runterdiäten'],
+    // Großes Ziel: nicht direkt nach diesem Aufbau, sondern langfristig
+    bigGoal: 'Auf die Bühne als NPC Classic Physique Athlet'
   },
 
   // Mein Training (Push/Pull) – Übung, Sätze, Wiederholungen
   training: {
     note: 'Mein aktueller Push/Pull-Split mit allen Übungen, Sätzen und Wiederholungen.',
+    // Feste Trainingswoche: Mo bis So
+    week: ['Push', 'Pull', 'Rest', 'Push', 'Pull', 'Rest', 'Rest'],
     days: [
       { name: 'Push', sub: 'Brust · Schultern · Trizeps · Quads', ex: [
         ['Seitheben Kabel einarmig', 2, '5–10'], ['Butterfly', 2, '5–10'], ['Trizeps Pushdown', 2, '5–10'], ['Dips', 1, '5–10'],
@@ -68,11 +72,11 @@ window.SITE = {
   nutrition: {
     kcal: 2664, p: 176, c: 374, f: 48, water: '6 Liter',
     meals: [
-      { name: 'Meal 1', items: ['30 g GN 100% Dairy Whey', '150 g Beerenmix (TK-Obst nach Wahl)'] },
-      { name: 'Meal 2', items: ['215 g Basmati-Reis (roh)', '150 g Hähnchenbrust (roh)', '200 g Gemüsemix (TK)', '10 g Olivenöl, kalt drüber', '2 Eier (M)'], note: 'Rest Days: 200 g Kartoffeln dazu' },
-      { name: 'Meal 3 · Pre-Workout', items: ['50 g GN Rice Pudding', '30 g GN 100% Dairy Whey', '10 g Mandelmus', '1 Banane'], note: 'ca. 90 Minuten vor dem Training' },
+      { name: 'Meal 1', time: '10:00', items: ['30 g GN 100% Dairy Whey', '150 g Beerenmix (TK-Obst nach Wahl)'] },
+      { name: 'Meal 2', time: '14:00', items: ['215 g Basmati-Reis (roh)', '150 g Hähnchenbrust (roh)', '200 g Gemüsemix (TK)', '10 g Olivenöl, kalt drüber', '2 Eier (M)'], note: 'Rest Days: 200 g Kartoffeln dazu' },
+      { name: 'Meal 3 · Pre-Workout', time: '18:00', items: ['50 g GN Rice Pudding', '30 g GN 100% Dairy Whey', '10 g Mandelmus', '1 Banane'], note: 'ca. 90 Minuten vor dem Training' },
       { name: 'Intra-Shake', items: ['20 g GN Maltodextrin'], note: 'nach dem ersten Satz anfangen, bis 2/3 der Einheit austrinken' },
-      { name: 'Meal 4 · vor dem Schlafen', items: ['40 g GN 100% Dairy Whey', '130 g Cornflakes', '400 ml Mandeldrink ungesüßt'] }
+      { name: 'Meal 4 · vor dem Schlafen', time: '22:00', items: ['40 g GN 100% Dairy Whey', '130 g Cornflakes', '400 ml Mandeldrink ungesüßt'] }
     ]
   },
 

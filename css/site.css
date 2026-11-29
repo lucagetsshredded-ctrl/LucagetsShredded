@@ -196,3 +196,22 @@ button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:le
 .goals li::before{content:'';position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--or)}
 .goals li.gh{padding:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--or2)}.goals li.gh::before{display:none}
 .phase-meta{grid-template-columns:repeat(3,1fr)}.phase-meta .stat{padding:10px 12px}.phase-meta .stat b{font-size:22px;line-height:1.1}.phase-meta .stat span{font-size:10px;letter-spacing:1px}
+
+/* Ziele: nummeriert + großes Ziel extra */
+.goals li{display:flex;gap:10px;align-items:baseline;padding-left:0}
+.goals li::before{display:none}
+.goals .gn{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--or);color:#120700;font-weight:800;font-size:12px}
+.bigoal{margin-top:12px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--or);background:linear-gradient(135deg,rgba(232,80,14,.16),rgba(232,80,14,0) 70%)}
+.bigoal b{font-size:22px;font-weight:800;line-height:1.2}
+/* Trainingswoche */
+.tweek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+.twd{display:grid;justify-items:center;gap:4px;padding:12px 2px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.twd span{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.twd b{font-size:14px;font-weight:800}
+.twd.on{border-color:rgba(232,80,14,.6)}
+.twd.on b{color:var(--or2)}
+.twd.rest b{color:var(--mut);font-weight:600}
+.twd.today{outline:2px solid var(--or);outline-offset:1px}
+@media(max-width:400px){.twd b{font-size:12px}}
+/* Uhrzeit der Mahlzeiten */
+.mtime{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--or2);margin-bottom:2px}

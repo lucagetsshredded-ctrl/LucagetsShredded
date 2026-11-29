@@ -56,24 +56,30 @@
     if (S.phase) {
       $('phase-title').textContent = S.phase.title; $('phase-text').textContent = S.phase.text;
       $('phase-meta').innerHTML = [[S.nutrition.kcal.toLocaleString('de-DE'), 'kcal am Tag'], [S.nutrition.p + ' g', 'Protein'], [S.training.days.map(d => d.name).join('/'), 'Split']].map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-      if (S.phase.goals && S.phase.goals.length) { $('phase-goals').innerHTML = '<li class="gh">Meine Ziele</li>' + S.phase.goals.map(g => `<li>${esc(g)}</li>`).join(''); $('phase-goals').hidden = false; }
+      if (S.phase.goals && S.phase.goals.length) { $('phase-goals').innerHTML = '<li class="gh">Meine Ziele in diesem Aufbau</li>' + S.phase.goals.map((g, i) => `<li><span class="gn">${i + 1}</span>${esc(g)}</li>`).join(''); $('phase-goals').hidden = false; }
+      if (S.phase.bigGoal) { $('phase-big').innerHTML = `<span class="kicker">Mein großes Ziel</span><b>${esc(S.phase.bigGoal)}</b><span class="muted">Langfristig, nicht direkt nach diesem Aufbau.</span>`; $('phase-big').hidden = false; }
       $('phase').hidden = false;
     }
     $('stats').innerHTML = S.about.stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-    $('train-sum').textContent = `${S.training.days.length} Tage · ${S.training.days.reduce((n, d) => n + d.ex.length, 0)} Übungen mit Sätzen und Wiederholungen`;
+    const tw = (S.training.week || []).filter(d => d !== 'Rest').length;
+    $('train-sum').textContent = `${tw ? tw + '× pro Woche · ' : ''}${S.training.days.reduce((n, d) => n + d.ex.length, 0)} Übungen mit Sätzen und Wiederholungen`;
     $('food-sum').textContent = `${S.nutrition.kcal.toLocaleString('de-DE')} kcal · ${S.nutrition.p} g Protein · ${S.nutrition.meals.length} Mahlzeiten`;
     fetchProt(1).then(r => { if (r.length) $('tile-prot').hidden = false; });
   }
 
   if (page === 'train') {
     const T = S.training; $('tnote').textContent = T.note;
+    if (T.week) {
+      const WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], today = (new Date().getDay() + 6) % 7;
+      $('tweek').innerHTML = `<h2 class="sec">Meine Trainingswoche</h2><div class="tweek">${T.week.map((d, i) => `<div class="twd ${d === 'Rest' ? 'rest' : 'on'}${i === today ? ' today' : ''}"><span>${WD[i]}</span><b>${esc(d)}</b></div>`).join('')}</div><p class="muted small">Feste Tage, jede Woche gleich.</p>`;
+    }
     $('tdays').innerHTML = T.days.map(d => `<section class="card tday"><span class="kicker">${esc(d.sub)}</span><h2>${esc(d.name)}</h2><ol>${d.ex.map(([n, s, r]) => `<li><span>${esc(n)}</span><b>${s} × ${esc(r)}</b></li>`).join('')}</ol><p class="muted">${d.ex.reduce((n, e) => n + e[1], 0)} Arbeitssätze</p></section>`).join('');
   }
 
   if (page === 'food') {
     const N = S.nutrition;
     $('macros').innerHTML = [[N.kcal.toLocaleString('de-DE'), 'kcal'], [N.p + ' g', 'Protein'], [N.c + ' g', 'Kohlenhydrate'], [N.f + ' g', 'Fett'], [N.water, 'Wasser']].map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-    $('meals').innerHTML = N.meals.map(m => `<section class="card meal"><h2>${esc(m.name)}</h2><ul>${m.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${m.note ? `<p class="muted">${esc(m.note)}</p>` : ''}</section>`).join('');
+    $('meals').innerHTML = N.meals.map(m => `<section class="card meal">${m.time ? `<span class="mtime">ca. ${esc(m.time)} Uhr</span>` : ''}<h2>${esc(m.name)}</h2><ul>${m.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${m.note ? `<p class="muted">${esc(m.note)}</p>` : ''}</section>`).join('');
   }
 
   if (page === 'supps') {
