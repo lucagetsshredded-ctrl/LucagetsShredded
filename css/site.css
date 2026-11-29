@@ -129,3 +129,10 @@ details summary{cursor:pointer}
 .sp:hover .spimg,.sp:focus-visible .spimg{border-color:var(--or)}
 .strip{scroll-padding-left:16px}@media(max-width:640px){.hx-cue{display:none}}
 button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:left}.social .cp{display:block;text-align:right}.social small{display:block;font-size:11px;color:var(--or2);text-align:right}
+/* Hero v3: Foto größer, verschwindet beim Scrollen mit */
+.hx-img{transform-origin:50% 12%;transform:scale(calc(1.16 + var(--p) * .22));filter:blur(calc(var(--p) * 18px)) brightness(calc(1 - var(--p) * .35));opacity:calc(1 - var(--p) * 1.15)}
+.hx-text{bottom:calc(26px + env(safe-area-inset-bottom));filter:blur(calc(var(--p) * 16px));opacity:calc(1 - var(--p) * 1.6)}
+.hx-shade{background:linear-gradient(180deg,rgba(5,5,5,0) 0%,rgba(5,5,5,0) 62%,rgba(5,5,5,.75) 86%,#050505 100%)}
+@media(min-width:900px){.hx-img{transform-origin:50% 10%;transform:scale(calc(1.02 + var(--p) * .18))}}
+/* Startseite: große Kachel */
+.tile.big{min-height:170px}.tile.big b{font-size:26px}

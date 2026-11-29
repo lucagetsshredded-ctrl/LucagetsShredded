@@ -10,7 +10,8 @@ const API = process.env.API || 'http://localhost:8787';
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
 const srv = http.createServer((req, res) => {
   let u = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (u === '/') u = '/index.html';
-  const f = path.join(ROOT, u);
+  let f = path.join(ROOT, u);
+  if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html';   // wie Cloudflare: /seite -> seite.html
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
   let body = fs.readFileSync(f);
   if (u === '/js/links.js') body = Buffer.from(body.toString().replace(/url: 'https:\/\/[^']+supabase\.co'/, `url: '${API}'`));
@@ -33,8 +34,10 @@ try {
   check(await site.$$eval('.ba img', a => a.length) === 2, 'Vorher/Heute-Bilder da');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Startseite passt aufs Handy');
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-start.png'), fullPage: true });
-  check((await site.$$('#strip .sp')).length === 17, 'Startseite: Stack zeigt alle 17');
-  await site.click('.stack a.btn'); await site.waitForSelector('.prod');
+  check((await site.$$('.prod, .sp, .pimg')).length === 0, 'Startseite: keine Produktbilder');
+  check((await site.textContent('a.tile.big')).includes('17 Supplements in 6 Kategorien'), 'Startseite: Stack-Kachel');
+  await site.click('a.tile.big'); await site.waitForSelector('.prod');
+  check(site.url().endsWith('/supplement-stack'), 'Adresse /supplement-stack');
   check((await site.$$('.prod')).length === 17, 'Supplements: alle 17 Produkte');
   await site.click('[data-c="Organe & Gesundheit"]'); await site.waitForTimeout(200);
   check((await site.$$('.prod')).length === 6 && (await site.textContent('#supps')).includes('TUDCA'), 'Kategorie-Filter Organe & Gesundheit');

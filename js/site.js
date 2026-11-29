@@ -42,7 +42,7 @@
       setTimeout(() => { sm.textContent = 'Tippen zum Kopieren'; }, 3500);
     });
     $('supp-count').textContent = `${S.supplements.length} Supplements`;
-    $('strip').innerHTML = S.supplements.map(p => `<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="spimg"><img src="${esc(p.img)}" alt="" loading="lazy"></span><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></a>`).join('');
+    $('supp-cats').textContent = new Set(S.supplements.map(p => p.cat)).size;
     fetchProt(1).then(r => { if (r.length) $('tile-prot').hidden = false; });
   }
 
