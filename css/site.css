@@ -159,3 +159,14 @@ button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:le
 .prod .go{margin-top:auto}
 #peps .mini .big{font-size:20px}
 #peps .lead{margin:0 0 12px}
+/* Mein Stack (Steroide & Peptide) */
+.stack{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.srow{padding:16px}
+.srow .stop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.srow .stop b{font-size:18px;font-weight:800}
+.badge{font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.badge.on{color:#050505;background:var(--or);border-color:var(--or);font-weight:700}
+.srow dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0}
+.srow dt{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+.srow dd{margin:2px 0 0;font-weight:700}
+#to-prot{margin:28px 0 8px}

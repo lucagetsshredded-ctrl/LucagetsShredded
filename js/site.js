@@ -6,12 +6,21 @@
   document.querySelectorAll('.yr').forEach(e => e.textContent = new Date().getFullYear());
 
   // Protokoll-Daten (nur lesbar, wenn Luca es freigeschaltet hat)
-  async function fetchProt(limit) {
+  async function fetchLive(limit) {
     const api = S.protocolApi; if (!api || !safe(api.url)) return [];
     try {
       const r = await fetch(`${api.url}/rest/v1/protocol_log?select=day,substance,category,dose,unit,note&order=day.desc,id.desc&limit=${limit}`, { headers: { apikey: api.key, Authorization: 'Bearer ' + api.key } });
       if (!r.ok) return []; const j = await r.json(); return Array.isArray(j) ? j : [];
     } catch (e) { return []; }
+  }
+  // Fest eingebautes Protokoll (js/protocol-data.js) + Live-Einträge, doppelte zusammengeführt
+  async function fetchProt(limit) {
+    const live = await fetchLive(limit), seen = new Set(), out = [];
+    [...live, ...(window.PROTOCOL || [])].forEach(e => {
+      const k = [e.day, e.substance, e.dose == null ? '' : +e.dose, e.unit || ''].join('|');
+      if (!seen.has(k)) { seen.add(k); out.push(e); }
+    });
+    return out.sort((a, b) => b.day.localeCompare(a.day)).slice(0, limit);
   }
 
   const ICON = {
@@ -71,16 +80,6 @@
     };
     $('chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cur = b.dataset.c; draw(); });
     draw();
-    // Peptide & Hormone: aktueller Stack aus dem Protokoll (nur wenn freigeschaltet)
-    fetchProt(500).then(rows => {
-      if (!rows.length || !$('peps')) return;
-      const since = (() => { const d = new Date(); d.setHours(12); d.setDate(d.getDate() - 13); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
-      const cur = {}; rows.filter(e => e.day >= since).forEach(e => { if (!cur[e.substance]) cur[e.substance] = e; });
-      const list = Object.values(cur); if (!list.length) return;
-      const fmt = n => (+n).toLocaleString('de-DE', { maximumFractionDigits: 3 });
-      $('pep-list').innerHTML = list.map(e => `<div class="card mini"><span class="cat">${esc(e.category || '')}</span><b>${esc(e.substance)}</b><span class="big">${e.dose == null ? '' : esc(fmt(e.dose) + (e.unit ? ' ' + e.unit : ''))}</span>${e.note ? `<span class="muted">${esc(e.note)}</span>` : ''}</div>`).join('');
-      $('peps').hidden = false;
-    });
   }
 
   if (page === 'prot') loadProtocols();
@@ -100,6 +99,20 @@
     const since = ago(13), cur = {};
     rows.filter(e => e.day >= since).forEach(e => { const c = cur[e.substance] = cur[e.substance] || { last: e, days: new Set() }; c.days.add(e.day); });
     const first = {}; rows.forEach(e => { first[e.substance] = e.day; });
+    // Mein Stack: jede Substanz mit Zeitraum, Dosis-Spanne und Anzahl, getrennt nach Steroiden und Peptiden
+    const stack = {};
+    rows.forEach(e => {
+      const s = stack[e.substance] = stack[e.substance] || { cat: e.category || 'Sonstiges', first: e.day, last: e.day, n: 0, doses: [], unit: e.unit, cur: e };
+      s.first = e.day < s.first ? e.day : s.first; s.n++; if (s.cur.dose == null && e.dose != null) s.cur = e;
+      if (e.dose != null && e.unit === s.unit) s.doses.push(+e.dose);
+    });
+    const order = ['Steroid', 'Peptid'], cats = [...new Set(Object.values(stack).map(s => s.cat))].sort((a, b) => (order.indexOf(a) + 1 || 9) - (order.indexOf(b) + 1 || 9));
+    const plural = { Steroid: 'Steroide', Peptid: 'Peptide' };
+    $('pr-stack').innerHTML = cats.map(c => `<h3 class="h3">${esc(plural[c] || c)}</h3><div class="stack">${Object.entries(stack).filter(([, s]) => s.cat === c).sort((a, b) => b[1].last.localeCompare(a[1].last)).map(([n, s]) => {
+      const lo = Math.min(...s.doses), hi = Math.max(...s.doses), active = s.last >= since;
+      const range = s.doses.length ? (lo === hi ? fmt(lo) : `${fmt(lo)}–${fmt(hi)}`) + ' ' + s.unit : '–';
+      return `<div class="card srow"><div class="stop"><b>${esc(n)}</b><span class="badge${active ? ' on' : ''}">${active ? 'Aktuell' : 'Abgeschlossen'}</span></div><dl><div><dt>Zeitraum</dt><dd>${dmy(s.first)} – ${active ? 'heute' : dmy(s.last)}</dd></div><div><dt>Dosis</dt><dd>${esc(range)}</dd></div><div><dt>Letzte</dt><dd>${esc(dose(s.cur) || '–')}</dd></div><div><dt>Einträge</dt><dd>${s.n}</dd></div></dl></div>`;
+    }).join('')}</div>`).join('');
     $('pr-cur').innerHTML = Object.entries(cur).map(([n, c]) => `<div class="card mini"><span class="cat">${esc(c.last.category || '')}</span><b>${esc(n)}</b><span class="big">${esc(dose(c.last))}</span><span class="muted">${c.days.size} von 14 Tagen · seit ${dmy(first[n])}</span></div>`).join('') || '<p class="sub">In den letzten 14 Tagen nichts eingetragen.</p>';
     // Diagramm je Substanz (Tagesdosis der letzten 90 Tage)
     const subs = [...new Set(rows.map(e => e.substance))].sort((a, b) => a.localeCompare(b, 'de'));

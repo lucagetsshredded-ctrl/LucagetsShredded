@@ -28,7 +28,7 @@ try {
   p.on('dialog', d => d.accept());
   const site = await ctx.newPage(); site.on('pageerror', e => errors.push(e.message));
   await site.goto(BASE); await site.waitForTimeout(800);
-  check(await site.isHidden('#tile-prot'), 'Startseite: Protokoll-Kachel unsichtbar, solange gesperrt');
+  check(await site.isVisible('#tile-prot') && (await site.textContent('#tile-prot')).includes('Mein Stack'), 'Startseite: Stack-Kachel (Steroide & Peptide) sichtbar');
   check(!(await site.textContent('body')).includes('Coaching'), 'Startseite: kein Coaching erwähnt');
   check(await site.$eval('.hx-img', i => i.naturalWidth > 0) && (await site.textContent('.hx-title')).includes('SHREDDED'), 'Hero-Foto und Titel geladen');
   check(await site.$$eval('.ba img', a => a.length) === 2, 'Vorher/Heute-Bilder da');
@@ -48,13 +48,16 @@ try {
   check(site.url().endsWith('/supplement-stack'), 'Adresse /supplement-stack');
   check((await site.$$('.prod')).length === 17, 'Supplements: alle 17 Produkte');
   check((await site.$$('.prod .dose')).length === 17 && (await site.textContent('#supps')).includes('20 Tropfen'), 'Dosierung auf allen Karten');
-  check(await site.isHidden('#peps'), 'Peptide-Bereich unsichtbar, solange gesperrt');
+  check(await site.isVisible('#to-prot') && !(await site.$('#peps')), 'Supplement-Seite verlinkt eigenen Stack-Bereich');
   await site.click('[data-c="Organe & Gesundheit"]'); await site.waitForTimeout(200);
   check((await site.$$('.prod')).length === 6 && (await site.textContent('#supps')).includes('TUDCA'), 'Kategorie-Filter Organe & Gesundheit');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Supplements-Seite passt aufs Handy');
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-supps.png'), fullPage: true });
   await site.goto(BASE + '/protokoll.html'); await site.waitForTimeout(800);
-  check(await site.isHidden('#protocols') && (await site.textContent('body')).includes('nicht öffentlich'), 'Protokoll-Seite gesperrt, solange nicht freigeschaltet');
+  await site.waitForSelector('#protocols:not([hidden])', { timeout: 5000 }); const ps = await site.textContent('#pr-stack');
+  check(ps.includes('Steroide') && ps.includes('Peptide') && ps.includes('Testosteron Propionat') && ps.includes('Retatrutide') && ps.includes('GHK-Cu') && ps.includes('10.5.2026'), 'Stack-Seite zeigt Steroide + Peptide mit Daten');
+  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Stack-Seite passt aufs Handy');
+  await site.screenshot({ path: '/tmp/claude-0/-home-user-get-shredded-academy/de869c92-b101-5da4-8e67-beb8250df021/scratchpad/stack.png', fullPage: true });
   await p.goto(BASE + '/eintragen.html'); await p.waitForSelector('#lf', { state: 'visible' });
   await p.fill('#le', 'anna@test.de'); await p.fill('#lp', 'annapass123'); await p.click('#lf button'); await p.waitForTimeout(800);
   check(await p.isVisible('#lf'), 'Klient kommt nicht in die Eintrage-Seite');
@@ -78,18 +81,18 @@ try {
   const t = await site.textContent('#protocols');
   check(t.includes('BPC-157') && t.includes('Testo E') && t.includes('250 mcg'), 'Website zeigt Protokoll nach Freischalten');
   check(!(await site.textContent('body')).includes('nicht öffentlich'), 'Hinweis nicht öffentlich verschwindet');
-  const st = await ctx.newPage(); await st.goto(BASE + '/supplement-stack'); await st.waitForSelector('#peps:not([hidden])', { timeout: 5000 });
-  check((await st.textContent('#peps')).includes('BPC-157') && (await st.textContent('#peps')).includes('250 mcg'), 'Supplement-Seite zeigt Peptide & Hormone nach Freischalten');
-  check(Math.abs(await st.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Peptide-Bereich passt aufs Handy');
-  await st.screenshot({ path: '/tmp/claude-0/-home-user-get-shredded-academy/de869c92-b101-5da4-8e67-beb8250df021/scratchpad/peps.png', fullPage: true }); await st.close();
+
+
+
+
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Protokoll-Seite passt aufs Handy');
   const home = await ctx.newPage(); await home.goto(BASE); await home.waitForSelector('#tile-prot:not([hidden])', { timeout: 5000 });
   check(true, 'Startseite: Protokoll-Kachel erscheint nach Freischalten'); await home.close();
   await p.click('[data-act=prot-pub]'); await p.waitForTimeout(400);
   await site.reload(); await site.waitForTimeout(800);
-  check(await site.isHidden('#protocols'), 'Nach Verbergen wieder unsichtbar');
+  check(!(await site.textContent('#protocols')).includes('BPC-157') && (await site.textContent('#protocols')).includes('Retatrutide'), 'Nach Verbergen: Live-Einträge weg, fester Stack bleibt');
   await site.goto(BASE); await site.waitForTimeout(800);
-  check(await site.isHidden('#tile-prot'), 'Startseite: Kachel nach Verbergen wieder weg');
+  check(await site.isVisible('#tile-prot'), 'Startseite: Stack-Kachel bleibt');
   await p.screenshot({ path: process.env.SHOT || '/tmp/eintragen.png', fullPage: true });
 } finally { await b.close(); srv.close(); }
 if (errors.length) console.log('JS-Fehler:', errors);
