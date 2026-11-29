@@ -46,8 +46,8 @@ window.SITE = {
 
   // Was ich gerade mache + meine Ziele (goals leer = wird nicht angezeigt)
   phase: {
-    title: 'Reverse-Diät & Aufbau',
-    text: 'Nach meiner Diät fahre ich die Kalorien jetzt Schritt für Schritt wieder hoch. Das Ziel: Muskeln aufbauen und dabei so wenig Fett wie möglich zulegen.',
+    title: 'Aufbau: Reverse-Diät',
+    text: 'Ich bin im Aufbau, gerade am Anfang davon: in der Reverse-Diät. Nach meiner Diät fahre ich die Kalorien Schritt für Schritt wieder hoch, damit ich Muskeln aufbaue und dabei so wenig Fett wie möglich zulege.',
     goals: []
   },
 
