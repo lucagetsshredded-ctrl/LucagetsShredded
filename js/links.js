@@ -48,7 +48,7 @@ window.SITE = {
   phase: {
     title: 'Aufbau: Reverse-Diät',
     text: 'Ich bin im Aufbau, gerade am Anfang davon: in der Reverse-Diät. Nach meiner Diät fahre ich die Kalorien Schritt für Schritt wieder hoch, damit ich Muskeln aufbaue und dabei so wenig Fett wie möglich zulege.',
-    goals: ['Auf die Bühne als NPC Classic Physique Athlet']
+    goals: ['In diesem Aufbau die 95 kg knacken', 'Danach auf 8 % Körperfett runterdiäten', 'Auf die Bühne als NPC Classic Physique Athlet']
   },
 
   // Mein Training (Push/Pull) – Übung, Sätze, Wiederholungen
