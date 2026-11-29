@@ -6,20 +6,36 @@
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.jpg" as="image">
 <link rel="stylesheet" href="css/site.css">
 <title>Luca Gets Shredded</title>
 <meta name="description" content="Luca Gets Shredded: Bodybuilding, Supplements und mein komplettes Protokoll.">
 </head>
-<body data-page="home">
-<main class="wrap">
-  <header class="hero">
-    <img class="logo" src="img/logo-lgs.svg" alt="Luca Gets Shredded" width="420" height="117">
-    <p id="claim"></p>
-  </header>
+<body data-page="home" class="home">
+<header class="hx" id="hx">
+  <div class="hx-stage">
+    <img class="hx-img" src="img/hero.jpg" alt="Luca im Gym" fetchpriority="high">
+    <div class="hx-shade"></div>
+    <div class="hx-text">
+      <h1 class="hx-title"><span>LUCA</span><span>GETS</span><span class="or">SHREDDED</span></h1>
+      <p class="hx-claim" id="claim"></p>
+    </div>
+    <div class="hx-cue" aria-hidden="true"><span></span></div>
+  </div>
+</header>
+<main class="wrap after-hx">
   <nav class="socials" id="socials" aria-label="Social Media"></nav>
   <section class="tiles" aria-label="Bereiche">
     <a class="tile" href="supplements.html"><span class="kicker">GN Laboratories</span><b>Meine Supplements</b><span class="muted" id="supp-count"></span><span class="go">Ansehen →</span></a>
     <a class="tile" href="protokoll.html" id="tile-prot" hidden><span class="kicker">Transparent</span><b>Mein Protokoll</b><span class="muted">Alles, was ich nehme. Jeden Tag dokumentiert.</span><span class="go">Ansehen →</span></a>
+  </section>
+  <section class="journey" aria-labelledby="jt">
+    <h2 class="sec" id="jt">Mein Weg</h2>
+    <div class="ba">
+      <figure><img src="img/vorher.jpg" alt="Luca vorher" loading="lazy"><figcaption>Vorher</figcaption></figure>
+      <figure><img src="img/heute.jpg" alt="Luca heute" loading="lazy"><figcaption class="now">Heute</figcaption></figure>
+    </div>
   </section>
   <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><span>© <span class="yr"></span> Luca Gets Shredded</span></footer>
 </main>

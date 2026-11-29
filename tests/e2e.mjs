@@ -29,7 +29,8 @@ try {
   await site.goto(BASE); await site.waitForTimeout(800);
   check(await site.isHidden('#tile-prot'), 'Startseite: Protokoll-Kachel unsichtbar, solange gesperrt');
   check(!(await site.textContent('body')).includes('Coaching'), 'Startseite: kein Coaching erwähnt');
-  check(await site.$eval('.logo', i => i.naturalWidth > 0), 'Logo geladen');
+  check(await site.$eval('.hx-img', i => i.naturalWidth > 0) && (await site.textContent('.hx-title')).includes('SHREDDED'), 'Hero-Foto und Titel geladen');
+  check(await site.$$eval('.ba img', a => a.length) === 2, 'Vorher/Heute-Bilder da');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Startseite passt aufs Handy');
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-start.png'), fullPage: true });
   await site.click('a.tile[href="supplements.html"]'); await site.waitForSelector('.prod');

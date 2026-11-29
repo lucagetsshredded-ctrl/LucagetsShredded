@@ -22,6 +22,14 @@
   };
 
   if (page === 'home') {
+    // Scroll-Effekt: Bild + Schrift verschwimmen beim Runterscrollen
+    const hx = $('hx'), root = document.body;
+    if (hx && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let tick = false;
+      const upd = () => { tick = false; const range = innerHeight * 0.5; root.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / range)).toFixed(3)); };
+      addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+      addEventListener('resize', upd); upd();
+    }
     $('claim').textContent = S.claim;
     $('socials').innerHTML = S.socials.filter(s => safe(s.url)).map(s => `<a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">${ICON[s.name] || ''}<b>${esc(s.name)}</b><span>${esc(s.handle)}</span></a>`).join('');
     $('supp-count').textContent = `${S.supplements.length} Produkte in ${new Set(S.supplements.map(p => p.cat)).size} Kategorien`;
