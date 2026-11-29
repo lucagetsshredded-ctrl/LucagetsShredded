@@ -35,7 +35,7 @@ try {
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Startseite passt aufs Handy');
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-start.png'), fullPage: true });
   check((await site.$$('.prod, .sp, .pimg')).length === 0, 'Startseite: keine Produktbilder');
-  check((await site.textContent('a.tile.big')).includes('17 Supplements in 6 Kategorien'), 'Startseite: Stack-Kachel');
+  check((await site.textContent('a.tile.big')).includes('18 Supplements in 6 Kategorien'), 'Startseite: Stack-Kachel');
   check((await site.textContent('#stats')).includes('1,89 m') && (await site.textContent('#stats')).includes('85 kg'), 'Über mich mit Zahlen');
   await site.click('a.tile[href="training"]'); await site.waitForSelector('.tday');
   check((await site.$$('.tday')).length === 2 && (await site.textContent('#tdays')).includes('Smith Bankdrücken'), 'Training: Push + Pull');
@@ -46,11 +46,11 @@ try {
   await site.goto(BASE); await site.waitForTimeout(400);
   await site.click('a.tile.big'); await site.waitForSelector('.prod');
   check(site.url().endsWith('/supplement-stack'), 'Adresse /supplement-stack');
-  check((await site.$$('.prod')).length === 17, 'Supplements: alle 17 Produkte');
-  check((await site.$$('.prod .dose')).length === 17 && (await site.textContent('#supps')).includes('20 Tropfen'), 'Dosierung auf allen Karten');
+  check((await site.$$('.prod')).length === 18, 'Supplements: alle 18 Produkte');
+  check((await site.$$('.prod .dose')).length === 18 && (await site.textContent('#supps')).includes('20 Tropfen'), 'Dosierung auf allen Karten');
   check(await site.isVisible('#to-prot') && !(await site.$('#peps')), 'Supplement-Seite verlinkt eigenen Stack-Bereich');
   await site.click('[data-c="Organe & Gesundheit"]'); await site.waitForTimeout(200);
-  check((await site.$$('.prod')).length === 6 && (await site.textContent('#supps')).includes('TUDCA'), 'Kategorie-Filter Organe & Gesundheit');
+  check((await site.$$('.prod')).length === 7 && (await site.textContent('#supps')).includes('Omega 3'), 'Kategorie-Filter Organe & Gesundheit');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Supplements-Seite passt aufs Handy');
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-supps.png'), fullPage: true });
   await site.goto(BASE + '/protokoll.html'); await site.waitForTimeout(800);
