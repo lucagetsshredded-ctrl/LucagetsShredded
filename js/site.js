@@ -32,7 +32,8 @@
     }
     $('claim').textContent = S.claim;
     $('socials').innerHTML = S.socials.filter(s => safe(s.url)).map(s => `<a class="social" href="${esc(s.url)}" target="_blank" rel="noopener">${ICON[s.name] || ''}<b>${esc(s.name)}</b><span>${esc(s.handle)}</span></a>`).join('');
-    $('supp-count').textContent = `${S.supplements.length} Produkte in ${new Set(S.supplements.map(p => p.cat)).size} Kategorien`;
+    $('supp-count').textContent = `${S.supplements.length} Supplements`;
+    $('strip').innerHTML = S.supplements.map(p => `<a class="sp" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="spimg"><img src="${esc(p.img)}" alt="" loading="lazy"></span><b>${esc(p.name)}</b><small>${esc(p.cat)}</small></a>`).join('');
     fetchProt(1).then(r => { if (r.length) $('tile-prot').hidden = false; });
   }
 

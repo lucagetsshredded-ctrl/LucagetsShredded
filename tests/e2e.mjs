@@ -33,7 +33,8 @@ try {
   check(await site.$$eval('.ba img', a => a.length) === 2, 'Vorher/Heute-Bilder da');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Startseite passt aufs Handy');
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-start.png'), fullPage: true });
-  await site.click('a.tile[href="supplements.html"]'); await site.waitForSelector('.prod');
+  check((await site.$$('#strip .sp')).length === 17, 'Startseite: Stack zeigt alle 17');
+  await site.click('.stack a.btn'); await site.waitForSelector('.prod');
   check((await site.$$('.prod')).length === 17, 'Supplements: alle 17 Produkte');
   await site.click('[data-c="Organe & Gesundheit"]'); await site.waitForTimeout(200);
   check((await site.$$('.prod')).length === 6 && (await site.textContent('#supps')).includes('TUDCA'), 'Kategorie-Filter Organe & Gesundheit');
