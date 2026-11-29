@@ -36,6 +36,14 @@ try {
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-start.png'), fullPage: true });
   check((await site.$$('.prod, .sp, .pimg')).length === 0, 'Startseite: keine Produktbilder');
   check((await site.textContent('a.tile.big')).includes('17 Supplements in 6 Kategorien'), 'Startseite: Stack-Kachel');
+  check((await site.textContent('#stats')).includes('1,89 m') && (await site.textContent('#stats')).includes('85 kg'), 'Über mich mit Zahlen');
+  await site.click('a.tile[href="training"]'); await site.waitForSelector('.tday');
+  check((await site.$$('.tday')).length === 2 && (await site.textContent('#tdays')).includes('Smith Bankdrücken'), 'Training: Push + Pull');
+  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Training passt aufs Handy');
+  await site.goto(BASE); await site.click('a.tile[href="ernaehrung"]'); await site.waitForSelector('.meal');
+  check((await site.textContent('#macros')).includes('2.664') && (await site.$$('.meal')).length === 5, 'Ernährung: Makros + 5 Mahlzeiten');
+  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Ernährung passt aufs Handy');
+  await site.goto(BASE); await site.waitForTimeout(400);
   await site.click('a.tile.big'); await site.waitForSelector('.prod');
   check(site.url().endsWith('/supplement-stack'), 'Adresse /supplement-stack');
   check((await site.$$('.prod')).length === 17, 'Supplements: alle 17 Produkte');

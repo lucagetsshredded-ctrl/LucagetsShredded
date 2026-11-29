@@ -43,7 +43,22 @@
     });
     $('supp-count').textContent = `${S.supplements.length} Supplements`;
     $('supp-cats').textContent = new Set(S.supplements.map(p => p.cat)).size;
+    $('about-text').textContent = S.about.text;
+    $('stats').innerHTML = S.about.stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+    $('train-sum').textContent = `${S.training.days.length} Tage · ${S.training.days.reduce((n, d) => n + d.ex.length, 0)} Übungen mit Sätzen und Wiederholungen`;
+    $('food-sum').textContent = `${S.nutrition.kcal.toLocaleString('de-DE')} kcal · ${S.nutrition.p} g Protein · ${S.nutrition.meals.length} Mahlzeiten`;
     fetchProt(1).then(r => { if (r.length) $('tile-prot').hidden = false; });
+  }
+
+  if (page === 'train') {
+    const T = S.training; $('tnote').textContent = T.note;
+    $('tdays').innerHTML = T.days.map(d => `<section class="card tday"><span class="kicker">${esc(d.sub)}</span><h2>${esc(d.name)}</h2><ol>${d.ex.map(([n, s, r]) => `<li><span>${esc(n)}</span><b>${s} × ${esc(r)}</b></li>`).join('')}</ol><p class="muted">${d.ex.reduce((n, e) => n + e[1], 0)} Arbeitssätze</p></section>`).join('');
+  }
+
+  if (page === 'food') {
+    const N = S.nutrition;
+    $('macros').innerHTML = [[N.kcal.toLocaleString('de-DE'), 'kcal'], [N.p + ' g', 'Protein'], [N.c + ' g', 'Kohlenhydrate'], [N.f + ' g', 'Fett'], [N.water, 'Wasser']].map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+    $('meals').innerHTML = N.meals.map(m => `<section class="card meal"><h2>${esc(m.name)}</h2><ul>${m.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${m.note ? `<p class="muted">${esc(m.note)}</p>` : ''}</section>`).join('');
   }
 
   if (page === 'supps') {

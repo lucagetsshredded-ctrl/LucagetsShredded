@@ -136,3 +136,19 @@ button.social{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:le
 @media(min-width:900px){.hx-img{transform-origin:50% 10%;transform:scale(calc(1.02 + var(--p) * .18))}}
 /* Startseite: große Kachel */
 .tile.big{min-height:170px}.tile.big b{font-size:26px}
+/* Über mich + Statistik-Kacheln */
+.about{margin:26px 0 6px}.about p{color:var(--mut);margin:0 0 14px;max-width:620px}
+.stats,.macros{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--tx)}
+.stat span{color:var(--mut);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.macros{margin:6px 0 18px}.macros .stat:first-child b{color:var(--or2)}
+/* Training */
+.tday{margin-bottom:14px}.tday h2,.meal h2{margin:2px 0 10px;font-size:24px;font-weight:800}
+.tday ol{margin:0;padding:0;list-style:none;counter-reset:ex;display:grid;gap:6px}
+.tday li{counter-increment:ex;display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px}
+.tday li span::before{content:counter(ex) ". ";color:var(--mut)}
+.tday li b{color:var(--or2);white-space:nowrap}
+.tday .muted,.meal .muted{margin:10px 0 0;font-size:13px}
+/* Ernährung */
+.meal{margin-bottom:12px}.meal ul{margin:0;padding-left:18px;display:grid;gap:4px}
