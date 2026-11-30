@@ -23,9 +23,14 @@ window.SITE = {
   // 1:1 Coaching (Seite /coaching + Kachel auf der Startseite)
   coaching: {
     intro: 'Ich coache dich persönlich: Ernährung, Training und Fortschritt, alles in meiner eigenen App. Kein Standardplan, sondern genau auf dich, deinen Alltag und dein Ziel abgestimmt.',
-    price: 199,                      // Euro pro Monat
+    // Pakete: Mindestlaufzeit in Monaten + Preis pro Monat. best = als Empfehlung markiert
+    packages: [
+      { months: 3,  price: 55 },
+      { months: 6,  price: 50, best: true },
+      { months: 12, price: 45 }
+    ],
     per: 'pro Monat',
-    terms: 'Monatlich zahlbar, monatlich kündbar. Keine Mindestlaufzeit.',
+    terms: 'Bei allen Paketen ist alles drin. Je länger die Laufzeit, desto günstiger der Monat. Bezahlt wird monatlich.',
     spots: 'Ich nehme nur wenige Leute gleichzeitig, damit jeder genug Zeit bekommt.',
     cta: 'Jetzt anfragen',
     ctaUrl: 'https://ig.me/m/luca.gets.shredded',   // Anfrage per Instagram-Nachricht
@@ -54,7 +59,8 @@ window.SITE = {
     faq: [
       ['Für wen ist das Coaching?', 'Für alle, die ernsthaft Muskeln aufbauen oder Fett verlieren wollen, egal ob Anfänger oder schon länger dabei. Du brauchst Zugang zu einem Fitnessstudio.'],
       ['Wie läuft die Bezahlung?', 'Monatlich per Überweisung. Die Rechnung findest du direkt in der App.'],
-      ['Kann ich jederzeit aufhören?', 'Ja. Das Coaching ist monatlich kündbar.'],
+      ['Welches Paket soll ich nehmen?', 'Alle Pakete haben denselben Inhalt. Für echte Veränderung brauchst du ein paar Monate, deshalb ist 6 oder 12 Monate am sinnvollsten und auch günstiger.'],
+      ['Wie lange muss ich mindestens dabei sein?', 'Je nach Paket 3, 6 oder 12 Monate.'],
       ['Muss ich Kalorien zählen?', 'Du bekommst einen Plan mit Grammangaben. Du musst nicht selbst rechnen, nur abwiegen.'],
       ['Gibt es das auch als App?', 'Ja. Die Academy läuft im Browser und lässt sich wie eine App auf den Homescreen legen.']
     ]

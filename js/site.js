@@ -86,7 +86,7 @@
       catch (err) { sm.textContent = 'Name: ' + b.dataset.copy; }
       setTimeout(() => { sm.textContent = 'Tippen zum Kopieren'; }, 3500);
     });
-    if (S.coaching && $('co-tile')) { $('co-tile-t').textContent = `Ab ${Number(S.coaching.price).toLocaleString('de-DE')} € ${S.coaching.per}`; $('co-tile').hidden = false; }
+    if (S.coaching && $('co-tile')) { $('co-tile-t').textContent = `Ab ${Math.min(...S.coaching.packages.map(p => p.price)).toLocaleString('de-DE')} € ${S.coaching.per}`; $('co-tile').hidden = false; }
     const SP = (S.sponsors || []).filter(x => x.name && safe(x.url));
     if (SP.length) {
       $('spons').innerHTML = SP.map((x, i) => { const code = x.code || (/GN/i.test(x.name) ? S.discountCode : '');
@@ -154,7 +154,7 @@
   if (page === 'coaching' && S.coaching) {
     const K = S.coaching, money = n => Number(n).toLocaleString('de-DE', { minimumFractionDigits: Number(n) % 1 ? 2 : 0 }) + ' €';
     $('co-intro').textContent = K.intro;
-    $('co-amount').textContent = money(K.price); $('co-per').textContent = ' ' + K.per;
+    $('co-packs').innerHTML = K.packages.map(p => `<div class="co-pack${p.best ? ' best' : ''}">${p.best ? '<span class="co-badge">Beliebt</span>' : ''}<span class="co-len">${p.months} Monate</span><div class="co-amount"><b>${money(p.price)}</b><span>${esc(K.per)}</span></div><span class="muted small">Mindestlaufzeit ${p.months} Monate</span></div>`).join('');
     $('co-terms').textContent = K.terms; $('co-spots').textContent = K.spots || '';
     ['co-cta', 'co-cta2'].forEach(id => { $(id).textContent = K.cta + ' →'; if (safe(K.ctaUrl)) $(id).href = K.ctaUrl; });
     $('co-incl').innerHTML = K.included.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
