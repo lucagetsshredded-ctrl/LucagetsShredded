@@ -17,7 +17,9 @@
     const body = JSON.stringify({ path, kind, label: String(label || '').slice(0, 80), ref });
     const url = `${api.url}/rest/v1/page_views`;
     try {
-      fetch(url, { method: 'POST', keepalive: true, headers: { apikey: api.key, Authorization: 'Bearer ' + api.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body }).catch(() => { });
+      fetch(url, { method: 'POST', keepalive: true, headers: { apikey: api.key, Authorization: 'Bearer ' + api.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body })
+        .then(r => { if (!r.ok) r.text().then(t => console.warn('Zählung fehlgeschlagen', r.status, t)); })
+        .catch(e => console.warn('Zählung fehlgeschlagen (Netzwerk)', e.message));
     } catch (e) { }
   }
   if (!/^(localhost|127\.)/.test(location.hostname) && location.protocol !== 'file:') {
