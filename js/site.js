@@ -115,7 +115,14 @@
       catch (err) { sm.textContent = 'Name: ' + b.dataset.copy; }
       setTimeout(() => { sm.textContent = 'Tippen zum Kopieren'; }, 3500);
     });
-    if (S.coaching && $('co-tile')) { $('co-tile-t').textContent = `Ab ${Math.min(...S.coaching.packages.map(p => p.price)).toLocaleString('de-DE')} € ${S.coaching.per}`; $('co-tile').hidden = false; }
+    if (S.coaching && $('co-tile')) {
+      const K = S.coaching;
+      $('co-tile-t').textContent = `Ab ${Math.min(...K.packages.map(p => p.price)).toLocaleString('de-DE')} € ${K.per} · ${K.spots || ''}`.trim();
+      $('co-home-text').textContent = K.homeText || K.intro;
+      $('co-home-list').innerHTML = (K.homeList || []).map(x => `<li>${esc(x)}</li>`).join('');
+      if (safe(K.bookUrl)) { const b = $('co-home-book'); b.textContent = K.book || 'Erstgespräch buchen'; b.href = K.bookUrl; b.hidden = false; }
+      $('co-tile').hidden = false;
+    }
     const SP = (S.sponsors || []).filter(x => x.name && safe(x.url));
     if (SP.length) {
       $('spons').innerHTML = SP.map((x, i) => { const code = x.code || (/GN/i.test(x.name) ? S.discountCode : '');

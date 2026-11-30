@@ -40,6 +40,15 @@ window.SITE = {
     bookUrl: '',
     book: 'Erstgespräch buchen',
     bookNote: 'Kostenlos und unverbindlich, etwa 15 Minuten.',
+    // Kurzfassung für den Block oben auf der Startseite
+    homeText: 'Ich habe das selbst durchgezogen und zeige dir genau, wie es geht. Ernährung, Training und Fortschritt, alles in meiner eigenen App statt auf Zetteln.',
+    homeList: [
+      'Ernährungs- und Trainingsplan nach Maß',
+      'Jede Woche Check-in mit persönlichem Feedback',
+      'Technik-Check: ich schaue mir deine Videos an',
+      '73 Übungen als Animation mit Erklärung',
+      'Alles in deiner eigenen App, auch am Handy'
+    ],
     included: [
       ['Ernährungsplan nach Maß', 'Kalorien, Makros und feste Mahlzeiten mit Grammangaben. Aufgebaut aus einer Datenbank mit über 140 Lebensmitteln, abgestimmt auf das, was du wirklich gerne isst.'],
       ['Trainingsplan nach Maß', 'Dein Split mit jeder Übung, Sätzen und Wiederholungen. Passend zu deinen Trainingstagen und deinem Studio.'],
