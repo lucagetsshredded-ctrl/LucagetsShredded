@@ -5,6 +5,35 @@
   const safe = u => /^https:\/\//.test(u || '');
   document.querySelectorAll('.yr').forEach(e => e.textContent = new Date().getFullYear());
 
+  // ---- Besuche mitzählen ----
+  // Absichtlich anonym: kein Cookie, keine Kennung, keine IP. Nur: welche Seite, wann,
+  // und welcher Bereich angeklickt wurde. Steht so auch in der Datenschutzerklärung.
+  function track(kind, label) {
+    const api = S.protocolApi; if (!api || !safe(api.url)) return;
+    const path = (location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') || '/').slice(0, 120);
+    // Woher der Besucher kam, nur die Domain (z. B. "instagram.com"), nicht die ganze Adresse
+    let ref = '';
+    try { const r = document.referrer; if (r && new URL(r).host !== location.host) ref = new URL(r).host.replace(/^www\./, '').slice(0, 60); } catch (e) { }
+    const body = JSON.stringify({ path, kind, label: String(label || '').slice(0, 80), ref });
+    const url = `${api.url}/rest/v1/page_views`;
+    try {
+      fetch(url, { method: 'POST', keepalive: true, headers: { apikey: api.key, Authorization: 'Bearer ' + api.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body }).catch(() => { });
+    } catch (e) { }
+  }
+  if (!/^(localhost|127\.)/.test(location.hostname) && location.protocol !== 'file:') {
+    track('view', document.title.split(' – ')[0]);
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]'); if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (/^(#|mailto:|tel:)/.test(href)) return;
+      let label = (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+      if (a.classList.contains('social')) label = 'Social: ' + (a.querySelector('b') || a).textContent.trim();
+      else if (a.classList.contains('co-tile') || /coaching/.test(href)) label = 'Coaching';
+      else if (/^https:/.test(href)) { try { label = 'Shop: ' + new URL(href).host.replace(/^www\./, '') + (label ? ' (' + label + ')' : ''); } catch (err) { } }
+      if (label) track('click', label);
+    }, { capture: true });
+  }
+
   // Protokoll-Daten (nur lesbar, wenn Luca es freigeschaltet hat)
   async function fetchLive(limit) {
     const api = S.protocolApi; if (!api || !safe(api.url)) return [];
