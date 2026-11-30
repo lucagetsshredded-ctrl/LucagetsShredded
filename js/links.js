@@ -31,7 +31,7 @@ window.SITE = {
       { months: 12, price: 45 }
     ],
     per: 'pro Monat',
-    terms: 'Bei allen Paketen ist alles drin. Je länger die Laufzeit, desto günstiger der Monat. Bezahlt wird monatlich.',
+    terms: 'Bei allen Paketen ist alles drin. Je länger die Laufzeit, desto günstiger der Monat. Bezahlt wird monatlich. Nach der Mindestlaufzeit verlängert es sich immer um einen Monat und ist monatlich kündbar.',
     spots: 'Begrenzte Plätze für höchste Coaching-Qualität.',
     cta: 'Jetzt anfragen',
     ctaUrl: 'https://forms.gle/GHdhdBWjUTKJTkr97',   // Anfrage-Formular (Google Forms)
@@ -90,7 +90,7 @@ window.SITE = {
     faq: [
       ['Für wen ist das Coaching?', 'Für alle, die ernsthaft Muskeln aufbauen oder Fett verlieren wollen, egal ob Anfänger oder schon länger dabei. Du brauchst Zugang zu einem Fitnessstudio.'],
       ['Welches Paket soll ich nehmen?', 'Alle Pakete haben denselben Inhalt. Für echte Veränderung brauchst du ein paar Monate, deshalb ist 6 oder 12 Monate am sinnvollsten und auch günstiger.'],
-      ['Wie lange muss ich mindestens dabei sein?', 'Je nach Paket 3, 6 oder 12 Monate.'],
+      ['Wie lange muss ich mindestens dabei sein?', 'Je nach Paket 3, 6 oder 12 Monate. Danach läuft es monatlich weiter und verlängert sich immer nur um einen Monat, solange du nicht kündigst. Du musst dich also nie wieder für mehrere Monate festlegen.'],
       ['Wie läuft die Bezahlung?', 'Monatlich per Überweisung. Die Rechnung findest du direkt in der App.'],
       ['Muss ich Kalorien zählen?', 'Du bekommst einen Plan mit Grammangaben. Du musst nicht selbst rechnen, nur abwiegen.'],
       ['Muss ich jeden Tag etwas eintragen?', 'Das Tagesprotokoll dauert zwei Minuten und speichert von allein. Je mehr du einträgst, desto genauer kann ich deinen Plan steuern.'],
