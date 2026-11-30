@@ -86,6 +86,14 @@
       catch (err) { sm.textContent = 'Name: ' + b.dataset.copy; }
       setTimeout(() => { sm.textContent = 'Tippen zum Kopieren'; }, 3500);
     });
+    const SP = (S.sponsors || []).filter(x => x.name && safe(x.url));
+    if (SP.length) {
+      $('spons').innerHTML = SP.map((x, i) => { const code = x.code || (/GN/i.test(x.name) ? S.discountCode : '');
+        return `<div class="spon"><div class="spon-t"><b>${esc(x.name)}</b>${x.text ? `<span>${esc(x.text)}</span>` : ''}</div>${code ? `<button type="button" class="spon-code" data-code="${esc(code)}">Code <b>${esc(code)}</b><small>Tippen zum Kopieren</small></button>` : ''}<div class="spon-b"><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener sponsored">Zum Shop →</a>${x.more ? `<a class="btn sec" href="${esc(x.more[0])}">${esc(x.more[1])}</a>` : ''}</div></div>`; }).join('');
+      $('spons').addEventListener('click', async e => { const b = e.target.closest('[data-code]'); if (!b) return; const sm = b.querySelector('small');
+        try { await navigator.clipboard.writeText(b.dataset.code); sm.textContent = 'Kopiert ✓'; } catch (err) { sm.textContent = 'Code: ' + b.dataset.code; } setTimeout(() => { sm.textContent = 'Tippen zum Kopieren'; }, 3000); });
+      $('sponsors').hidden = false;
+    }
     $('supp-count').textContent = `${S.supplements.length} Supplements`;
     $('supp-cats').textContent = new Set(S.supplements.map(p => p.cat)).size;
     $('about-text').textContent = S.about.text;
@@ -95,13 +103,13 @@
       $('phase-meta').innerHTML = [[N.kcal.toLocaleString('de-DE'), 'kcal am Tag'], [N.p + ' g', 'Protein'], [N.c + ' g', 'Kohlenhydrate'], [N.f + ' g', 'Fett'], N.fiber ? [N.fiber + ' g', 'Ballaststoffe'] : null, [S.training.days.map(d => d.name).join('/'), 'Split']].filter(Boolean).map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
       if (N.micros && N.micros.length) { $('phase-micro').innerHTML = microHTML(N); $('phase-micro').hidden = false; }
       if (S.phase.goals && S.phase.goals.length) { $('phase-goals').innerHTML = '<li class="gh">Meine Ziele in diesem Aufbau</li>' + S.phase.goals.map((g, i) => `<li><span class="gn">${i + 1}</span>${esc(g)}</li>`).join(''); $('phase-goals').hidden = false; }
-      if (S.phase.bigGoal) { $('phase-big').innerHTML = `<span class="kicker">Mein großes Ziel</span><b>${esc(S.phase.bigGoal)}</b><span class="muted">Langfristig, nicht direkt nach diesem Aufbau.</span>`; $('phase-big').hidden = false; }
+      if (S.phase.bigGoal) { $('phase-big').innerHTML = `<span class="kicker">Langfristig</span><b>${esc(S.phase.bigGoal)}</b>`; $('phase-big').hidden = false; }
       $('phase').hidden = false;
     }
     $('stats').innerHTML = S.about.stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
     const tw = (S.training.week || []).filter(d => d !== 'Rest').length;
-    $('train-sum').textContent = `${tw ? tw + '× pro Woche · ' : ''}${S.training.days.reduce((n, d) => n + d.ex.length, 0)} Übungen mit Sätzen und Wiederholungen`;
-    $('food-sum').textContent = `${S.nutrition.kcal.toLocaleString('de-DE')} kcal · ${S.nutrition.p} g Protein · ${S.nutrition.meals.length} Mahlzeiten`;
+    $('train-sum').textContent = `${S.training.days.map(d => d.name).join('/')}${tw ? ', ' + tw + '× pro Woche' : ''}`;
+    $('food-sum').textContent = `${S.nutrition.meals.length} Mahlzeiten am Tag`;
     fetchProt(1).then(r => { if (r.length) $('tile-prot').hidden = false; });
   }
 
@@ -155,7 +163,7 @@
   }
 
   if (page === 'prot') loadProtocols();
-  hud();
+  // (Zahlen werden nicht mehr animiert hochgezählt, sie stehen sofort da.)
 
   // ---------- Protokoll ----------
   async function loadProtocols() {

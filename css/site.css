@@ -269,3 +269,40 @@ button.srow:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .smlog{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .smlog li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .smlog li b{color:var(--or2)}
+
+/* Startseite als Link-Seite: Hero kürzer, Socials + Sponsoren oben, alles andere klein darunter */
+.hx{height:auto}
+.hx-stage{position:relative;height:74svh;min-height:420px}
+.hx-text{bottom:calc(6svh + env(safe-area-inset-bottom))}
+.hx-title{font-size:clamp(56px,19vw,150px)}
+.hx-cue{display:none}
+.after-hx{margin-top:-4svh}
+.home .socials{max-width:520px;gap:10px}
+.home .social{padding:16px 18px;font-size:16px}
+.sponsors{max-width:520px;margin:30px auto 0}
+.sponsors .sec{text-align:center;margin:0 0 12px}
+.spons{display:grid;gap:10px}
+.spon{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+.spon-t{display:flex;flex-direction:column;gap:2px}.spon-t b{font-size:17px}.spon-t span{color:var(--mut);font-size:14px}
+.spon-b{display:flex;gap:8px;flex-wrap:wrap}.spon-b .btn{padding:10px 16px;font-size:14px}
+.spon-code{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#0b0b0d;border:1px dashed var(--or);border-radius:10px;padding:10px 12px;color:var(--tx);font:inherit;cursor:pointer;text-align:left}
+.spon-code b{color:var(--or2);letter-spacing:1px}.spon-code small{color:var(--mut);margin-left:auto}
+.more{max-width:620px;margin:56px auto 0;padding-top:20px;border-top:1px solid var(--line)}
+.more .msec{font-size:15px;color:var(--mut);font-weight:600;margin:0 0 8px;text-transform:uppercase;letter-spacing:1.5px}
+.about-text{color:var(--mut);font-size:14px;margin:0 0 12px}
+.stats.mini{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.stats.mini .stat{padding:8px 10px}.stats.mini .stat b{font-size:16px}.stats.mini .stat span{font-size:10px}
+.mlinks{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mlinks a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;text-decoration:none;border-top:1px solid var(--line);font-size:14px}
+.mlinks a:first-child{border-top:0}.mlinks a:hover,.mlinks a:focus-visible{background:#151518}
+.mlinks a b{font-weight:600}.mlinks a span{color:var(--mut);font-size:12px;text-align:right}
+.mlinks a::after{content:"›";color:var(--mut);font-size:18px;margin-left:2px}
+.mlinks a[hidden]{display:none}
+.phase{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.phase summary{cursor:pointer;padding:12px 16px;font-size:14px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.phase summary::-webkit-details-marker{display:none}.phase summary::after{content:"+";color:var(--mut)}.phase[open] summary::after{content:"–"}
+.phase-in{padding:0 16px 16px;display:flex;flex-direction:column;gap:6px}
+.phase-in #phase-title{font-size:18px;font-weight:700}.phase-in p{color:var(--mut);font-size:14px;margin:0 0 6px}
+.phase-in .bigoal{padding:10px 12px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:2px}
+.journey{margin-top:22px}.jt{font-size:14px;color:var(--mut);font-weight:600;margin:0 0 8px}
+.more .ba{max-width:420px}

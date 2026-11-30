@@ -14,6 +14,12 @@ window.SITE = {
     { name: 'Discord',   handle: 'luca.gets.shredded', url: 'https://discord.com/users/1529605837809520890' }
   ],
 
+  // Sponsoren & Partner: stehen auf der Startseite direkt unter den Socials.
+  // name, text (ein Satz), url (Shop-Link), code (Rabattcode, leer = wird nicht angezeigt), more (optional: Link zu einer Unterseite)
+  sponsors: [
+    { name: 'GN Laboratories', text: 'Alle meine Supplements sind von GN.', url: 'https://www.gnlaboratories.com', code: '', more: ['supplement-stack', 'Was ich davon nehme'] }
+  ],
+
   // Supplements (GN Laboratories) – dose = Dosierung, note = kleiner Hinweis darunter (optional)
   discountCode: '',     // z. B. 'LUCA10', sobald du einen hast
   supplementCategories: ['Protein & Carbs', 'Leistung', 'Organe & Gesundheit', 'Vitamine & Mineralien', 'Schlaf & Stress', 'Sonstiges'],

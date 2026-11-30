@@ -38,27 +38,30 @@
 </header>
 <main class="wrap after-hx">
   <nav class="socials" id="socials" aria-label="Social Media"></nav>
-  <section class="about" aria-labelledby="ab">
-    <h2 class="sec" id="ab">Über mich</h2>
-    <p id="about-text"></p>
-    <div class="stats" id="stats"></div>
+  <section class="sponsors" id="sponsors" aria-labelledby="sp" hidden>
+    <h2 class="sec" id="sp">Sponsoren &amp; Partner</h2>
+    <div class="spons" id="spons"></div>
   </section>
-  <section class="phase" id="phase" aria-labelledby="ph" hidden>
-    <h2 class="sec" id="ph">Was ich gerade mache</h2>
-    <div class="card phase-card"><span class="kicker">Aktuelle Phase</span><b id="phase-title"></b><p id="phase-text"></p><div class="phase-meta" id="phase-meta"></div><div id="phase-micro" hidden></div><ul class="goals" id="phase-goals" hidden></ul></div>
-    <div class="card bigoal" id="phase-big" hidden></div>
-  </section>
-  <section class="tiles" aria-label="Bereiche">
-    <a class="tile" href="training"><span class="kicker">Push / Pull</span><b>Mein Training</b><span class="muted" id="train-sum"></span><span class="go">Ansehen →</span></a>
-    <a class="tile" href="ernaehrung"><span class="kicker">Makros & Meals</span><b>Meine Ernährung</b><span class="muted" id="food-sum"></span><span class="go">Ansehen →</span></a>
-    <a class="tile big" href="supplement-stack"><span class="kicker">GN Laboratories</span><b>Mein Supplement-Stack</b><span class="muted">Was ich jeden Tag nehme: <span id="supp-count"></span> in <span id="supp-cats"></span> Kategorien.</span><span class="go">Ansehen →</span></a>
-    <a class="tile big" href="protokoll" id="tile-prot" hidden><span class="kicker">Steroide &amp; Peptide</span><b>Der Stack meines Hamsters 🐹</b><span class="muted">Alles, was mein Hamster nimmt, mit Dosis und Datum. Jeden Tag dokumentiert.</span><span class="go">Ansehen →</span></a>
-  </section>
-  <section class="journey" aria-labelledby="jt">
-    <h2 class="sec" id="jt">Mein Weg</h2>
-    <div class="ba">
-      <figure><img src="img/vorher.jpg" alt="Luca vorher" loading="lazy"><figcaption>Vorher</figcaption></figure>
-      <figure><img src="img/heute.jpg" alt="Luca heute" loading="lazy"><figcaption class="now">Heute</figcaption></figure>
+  <section class="more" aria-labelledby="mm">
+    <h2 class="sec msec" id="mm">Mehr über mich</h2>
+    <p class="about-text" id="about-text"></p>
+    <div class="stats mini" id="stats"></div>
+    <nav class="mlinks" aria-label="Bereiche">
+      <a href="training"><b>Mein Training</b><span id="train-sum"></span></a>
+      <a href="ernaehrung"><b>Meine Ernährung</b><span id="food-sum"></span></a>
+      <a href="supplement-stack" class="m-supp"><b>Mein Supplement-Stack</b><span><span id="supp-count"></span> in <span id="supp-cats"></span> Kategorien</span></a>
+      <a href="protokoll" id="tile-prot" hidden><b>Der Stack meines Hamsters 🐹</b><span>Steroide &amp; Peptide mit Dosis und Datum</span></a>
+    </nav>
+    <details class="phase" id="phase" hidden>
+      <summary>Was ich gerade mache &amp; meine Ziele</summary>
+      <div class="phase-in"><span class="kicker">Aktuelle Phase</span><b id="phase-title"></b><p id="phase-text"></p><div class="phase-meta" id="phase-meta"></div><div id="phase-micro" hidden></div><ul class="goals" id="phase-goals" hidden></ul><div class="bigoal" id="phase-big" hidden></div></div>
+    </details>
+    <div class="journey">
+      <h3 class="jt">Vorher / Heute</h3>
+      <div class="ba">
+        <figure><img src="img/vorher.jpg" alt="Luca vorher" loading="lazy"><figcaption>Vorher</figcaption></figure>
+        <figure><img src="img/heute.jpg" alt="Luca heute" loading="lazy"><figcaption class="now">Heute</figcaption></figure>
+      </div>
     </div>
   </section>
   <footer><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><span>© <span class="yr"></span> Luca Gets Shredded</span></footer>
