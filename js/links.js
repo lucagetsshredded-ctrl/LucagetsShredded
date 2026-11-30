@@ -33,7 +33,7 @@ window.SITE = {
     terms: 'Bei allen Paketen ist alles drin. Je länger die Laufzeit, desto günstiger der Monat. Bezahlt wird monatlich.',
     spots: 'Ich nehme nur wenige Leute gleichzeitig, damit jeder genug Zeit bekommt.',
     cta: 'Jetzt anfragen',
-    ctaUrl: 'https://ig.me/m/luca.gets.shredded',   // Anfrage per Instagram-Nachricht
+    ctaUrl: 'https://forms.gle/GHdhdBWjUTKJTkr97',   // Anfrage-Formular (Google Forms)
     included: [
       ['Ernährungsplan', 'Kalorien, Makros und konkrete Mahlzeiten mit Grammangaben, angepasst an das, was du gerne isst.'],
       ['Trainingsplan', 'Dein Split mit allen Übungen, Sätzen und Wiederholungen. Zu jeder Übung eine Animation mit Erklärung.'],
@@ -45,7 +45,7 @@ window.SITE = {
       ['WhatsApp-Kontakt', 'Kurze Fragen zwischendurch einfach per WhatsApp.']
     ],
     steps: [
-      ['Anfrage', 'Schreib mir per Instagram, was dein Ziel ist.'],
+      ['Anfrage', 'Du füllst das kurze Anfrage-Formular aus (2 Minuten).'],
       ['Kurzes Gespräch', 'Wir klären, ob das Coaching zu dir passt.'],
       ['Fragebogen', 'Du bekommst deinen Zugang zur App und füllst einmal deinen Fragebogen aus.'],
       ['Dein Plan', 'Innerhalb weniger Tage steht dein Ernährungs- und Trainingsplan in der App.'],
