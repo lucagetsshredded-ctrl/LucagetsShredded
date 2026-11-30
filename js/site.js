@@ -86,6 +86,7 @@
       catch (err) { sm.textContent = 'Name: ' + b.dataset.copy; }
       setTimeout(() => { sm.textContent = 'Tippen zum Kopieren'; }, 3500);
     });
+    if (S.coaching && $('co-tile')) { $('co-tile-t').textContent = `Ab ${Number(S.coaching.price).toLocaleString('de-DE')} € ${S.coaching.per}`; $('co-tile').hidden = false; }
     const SP = (S.sponsors || []).filter(x => x.name && safe(x.url));
     if (SP.length) {
       $('spons').innerHTML = SP.map((x, i) => { const code = x.code || (/GN/i.test(x.name) ? S.discountCode : '');
@@ -148,6 +149,18 @@
     $('macros').innerHTML = [[N.kcal.toLocaleString('de-DE'), 'kcal'], [N.p + ' g', 'Protein'], [N.c + ' g', 'Kohlenhydrate'], [N.f + ' g', 'Fett'], N.fiber ? [N.fiber + ' g', 'Ballaststoffe'] : null, [N.water, 'Wasser']].filter(Boolean).map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
     if (N.micros && N.micros.length && $('micros')) { $('micros').innerHTML = microHTML(N); $('micros').hidden = false; }
     $('meals').innerHTML = N.meals.map(m => `<section class="card meal">${m.time ? `<span class="mtime">ca. ${esc(m.time)} Uhr</span>` : ''}<h2>${esc(m.name)}</h2><ul>${m.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${m.note ? `<p class="muted">${esc(m.note)}</p>` : ''}</section>`).join('');
+  }
+
+  if (page === 'coaching' && S.coaching) {
+    const K = S.coaching, money = n => Number(n).toLocaleString('de-DE', { minimumFractionDigits: Number(n) % 1 ? 2 : 0 }) + ' €';
+    $('co-intro').textContent = K.intro;
+    $('co-amount').textContent = money(K.price); $('co-per').textContent = ' ' + K.per;
+    $('co-terms').textContent = K.terms; $('co-spots').textContent = K.spots || '';
+    ['co-cta', 'co-cta2'].forEach(id => { $(id).textContent = K.cta + ' →'; if (safe(K.ctaUrl)) $(id).href = K.ctaUrl; });
+    $('co-incl').innerHTML = K.included.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+    $('co-steps').innerHTML = K.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+    $('co-week').innerHTML = K.week.map(([t, d]) => `<div class="co-day"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+    $('co-faq').innerHTML = K.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   }
 
   if (page === 'supps') {

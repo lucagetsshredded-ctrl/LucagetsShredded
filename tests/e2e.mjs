@@ -29,7 +29,13 @@ try {
   const site = await ctx.newPage(); site.on('pageerror', e => errors.push(e.message));
   await site.goto(BASE); await site.waitForTimeout(800);
   check(await site.isVisible('#tile-prot') && (await site.textContent('#tile-prot')).includes('Hamsters'), 'Startseite: Stack-Kachel (Steroide & Peptide) sichtbar');
-  check(!(await site.textContent('body')).includes('Coaching'), 'Startseite: kein Coaching erwähnt');
+  check(await site.isVisible('#co-tile') && (await site.textContent('#co-tile')).includes('199'), 'Startseite: Coaching-Kachel direkt unter den Socials');
+  await site.click('#co-tile'); await site.waitForSelector('#co-incl li');
+  const coT = await site.textContent('body');
+  check(coT.includes('199 €') && coT.includes('Ausführungs-Check') && coT.includes('Wöchentlicher Check-in') && (await site.$$('#co-steps li')).length === 5 && (await site.$$('#co-faq details')).length >= 4 && (await site.getAttribute('#co-cta', 'href')).startsWith('https://ig.me/'), 'Coaching-Seite: Preis, Leistungen, Ablauf, FAQ, Anfrage-Knopf');
+  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Coaching-Seite passt aufs Handy');
+  await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-coaching.png'), fullPage: true });
+  await site.goto(BASE); await site.waitForTimeout(500);
   check(await site.$eval('.hx-img', i => i.naturalWidth > 0) && (await site.textContent('.hx-title')).includes('SHREDDED'), 'Hero-Foto und Titel geladen');
   check(await site.$$eval('.ba img', a => a.length) === 2, 'Vorher/Heute-Bilder da');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Startseite passt aufs Handy');

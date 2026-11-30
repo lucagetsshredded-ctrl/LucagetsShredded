@@ -20,6 +20,46 @@ window.SITE = {
   // Beispiel für später: { name: 'Firma', text: 'Ein Satz dazu.', url: 'https://...', code: 'LUCA10' }
   sponsors: [],
 
+  // 1:1 Coaching (Seite /coaching + Kachel auf der Startseite)
+  coaching: {
+    intro: 'Ich coache dich persönlich: Ernährung, Training und Fortschritt, alles in meiner eigenen App. Kein Standardplan, sondern genau auf dich, deinen Alltag und dein Ziel abgestimmt.',
+    price: 199,                      // Euro pro Monat
+    per: 'pro Monat',
+    terms: 'Monatlich zahlbar, monatlich kündbar. Keine Mindestlaufzeit.',
+    spots: 'Ich nehme nur wenige Leute gleichzeitig, damit jeder genug Zeit bekommt.',
+    cta: 'Jetzt anfragen',
+    ctaUrl: 'https://ig.me/m/luca.gets.shredded',   // Anfrage per Instagram-Nachricht
+    included: [
+      ['Ernährungsplan', 'Kalorien, Makros und konkrete Mahlzeiten mit Grammangaben, angepasst an das, was du gerne isst.'],
+      ['Trainingsplan', 'Dein Split mit allen Übungen, Sätzen und Wiederholungen. Zu jeder Übung eine Animation mit Erklärung.'],
+      ['Wöchentlicher Check-in', 'Einmal pro Woche: Formbilder, Gewicht und Fragen. Du bekommst persönliches Feedback und dein Plan wird angepasst.'],
+      ['Ausführungs-Check', 'Jeden Mittwoch: Du lädst Videos deiner Übungen hoch, ich sage dir, was du besser machen kannst.'],
+      ['Tagesprotokoll & Trainingstagebuch', 'Gewicht, Schritte, Schlaf und jeder Satz. Du siehst sofort, ob du stärker wirst.'],
+      ['Supplemente', 'Was wirklich Sinn macht, mit Menge und Einnahmezeit. Kein unnötiges Zeug.'],
+      ['Blutwerte im Blick', 'Du kannst deine Blutbilder eintragen und siehst den Verlauf. Medizinische Fragen klärst du mit deinem Arzt.'],
+      ['WhatsApp-Kontakt', 'Kurze Fragen zwischendurch einfach per WhatsApp.']
+    ],
+    steps: [
+      ['Anfrage', 'Schreib mir per Instagram, was dein Ziel ist.'],
+      ['Kurzes Gespräch', 'Wir klären, ob das Coaching zu dir passt.'],
+      ['Fragebogen', 'Du bekommst deinen Zugang zur App und füllst einmal deinen Fragebogen aus.'],
+      ['Dein Plan', 'Innerhalb weniger Tage steht dein Ernährungs- und Trainingsplan in der App.'],
+      ['Jede Woche besser', 'Check-in, Feedback, Anpassungen. Bis du da bist, wo du hinwillst.']
+    ],
+    week: [
+      ['Jeden Tag', 'Tagesprotokoll ausfüllen (2 Minuten) und Training eintragen.'],
+      ['Mittwoch', 'Ausführungs-Check: Videos hochladen, wenn du Feedback zur Technik willst.'],
+      ['Dein Check-in-Tag', 'Formbilder und Fragen. Ich antworte und passe deinen Plan an.']
+    ],
+    faq: [
+      ['Für wen ist das Coaching?', 'Für alle, die ernsthaft Muskeln aufbauen oder Fett verlieren wollen, egal ob Anfänger oder schon länger dabei. Du brauchst Zugang zu einem Fitnessstudio.'],
+      ['Wie läuft die Bezahlung?', 'Monatlich per Überweisung. Die Rechnung findest du direkt in der App.'],
+      ['Kann ich jederzeit aufhören?', 'Ja. Das Coaching ist monatlich kündbar.'],
+      ['Muss ich Kalorien zählen?', 'Du bekommst einen Plan mit Grammangaben. Du musst nicht selbst rechnen, nur abwiegen.'],
+      ['Gibt es das auch als App?', 'Ja. Die Academy läuft im Browser und lässt sich wie eine App auf den Homescreen legen.']
+    ]
+  },
+
   // Supplements (GN Laboratories) – dose = Dosierung, note = kleiner Hinweis darunter (optional)
   discountCode: '',     // z. B. 'LUCA10', sobald du einen hast
   supplementCategories: ['Protein & Carbs', 'Leistung', 'Organe & Gesundheit', 'Vitamine & Mineralien', 'Schlaf & Stress', 'Sonstiges'],
