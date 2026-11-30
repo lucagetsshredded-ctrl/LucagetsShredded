@@ -22,7 +22,8 @@ window.SITE = {
 
   // 1:1 Coaching (Seite /coaching + Kachel auf der Startseite)
   coaching: {
-    intro: 'Ich coache dich persönlich: Ernährung, Training und Fortschritt, alles in meiner eigenen App. Kein Standardplan, sondern genau auf dich, deinen Alltag und dein Ziel abgestimmt.',
+    claim: 'Ein klares System statt Zettelwirtschaft.',
+    intro: 'Du bekommst nicht nur einen Plan, sondern Zugang zur Get Shredded Academy: meiner eigenen App. Dort steht alles an einem Ort, dein Plan, dein Fortschritt und mein Feedback. Du siehst jede Woche schwarz auf weiß, ob es vorangeht.',
     // Pakete: Mindestlaufzeit in Monaten + Preis pro Monat. best = als Empfehlung markiert
     packages: [
       { months: 3,  price: 55 },
@@ -35,34 +36,52 @@ window.SITE = {
     cta: 'Jetzt anfragen',
     ctaUrl: 'https://forms.gle/GHdhdBWjUTKJTkr97',   // Anfrage-Formular (Google Forms)
     included: [
-      ['Ernährungsplan', 'Kalorien, Makros und konkrete Mahlzeiten mit Grammangaben, angepasst an das, was du gerne isst.'],
-      ['Trainingsplan', 'Dein Split mit allen Übungen, Sätzen und Wiederholungen. Zu jeder Übung eine Animation mit Erklärung.'],
-      ['Wöchentlicher Check-in', 'Einmal pro Woche: Formbilder, Gewicht und Fragen. Du bekommst persönliches Feedback und dein Plan wird angepasst.'],
-      ['Ausführungs-Check', 'Jeden Mittwoch: Du lädst Videos deiner Übungen hoch, ich sage dir, was du besser machen kannst.'],
-      ['Tagesprotokoll & Trainingstagebuch', 'Gewicht, Schritte, Schlaf und jeder Satz. Du siehst sofort, ob du stärker wirst.'],
-      ['Supplemente', 'Was wirklich Sinn macht, mit Menge und Einnahmezeit. Kein unnötiges Zeug.'],
-      ['Blutwerte im Blick', 'Du kannst deine Blutbilder eintragen und siehst den Verlauf. Medizinische Fragen klärst du mit deinem Arzt.'],
-      ['WhatsApp-Kontakt', 'Kurze Fragen zwischendurch einfach per WhatsApp.']
+      ['Ernährungsplan nach Maß', 'Kalorien, Makros und feste Mahlzeiten mit Grammangaben. Aufgebaut aus einer Datenbank mit über 140 Lebensmitteln, abgestimmt auf das, was du wirklich gerne isst.'],
+      ['Trainingsplan nach Maß', 'Dein Split mit jeder Übung, Sätzen und Wiederholungen. Passend zu deinen Trainingstagen und deinem Studio.'],
+      ['Wöchentlicher Check-in', 'Formbilder in 8 Posen, 11 Werte von Schlaf bis Motivation und deine Fragen. Du bekommst persönliches Feedback und dein Plan wird angepasst.'],
+      ['Ausführungs-Check', 'Jeden Mittwoch schaue ich mir deine Technik-Videos an und sage dir konkret, was du ändern sollst. Damit du sauber und verletzungsfrei trainierst.'],
+      ['Alles dokumentiert', 'Gewicht, Schritte, Schlaf, Wasser, jeder einzelne Satz. Du siehst sofort, ob du stärker wirst oder stehen bleibst.'],
+      ['Supplemente mit Sinn', 'Was bei dir wirklich etwas bringt, mit Menge und Einnahmezeit. Kein Regal voll unnötiger Dosen.'],
+      ['Blutwerte im Blick', 'Du trägst deine Blutbilder ein und siehst den Verlauf. Medizinische Entscheidungen bleiben bei deinem Arzt.'],
+      ['Kurzer Draht', 'Fragen zwischendurch einfach per WhatsApp. Größere Themen klären wir beim Check-in in Ruhe.']
+    ],
+    // Die Bereiche der App (Get Shredded Academy)
+    appTitle: 'Deine App: die Get Shredded Academy',
+    appText: 'Kein Papierkram, keine PDF, die du nie wiederfindest. Du bekommst einen eigenen Zugang, läuft im Browser und lässt sich wie eine App auf den Startbildschirm legen.',
+    app: [
+      ['Übersicht', 'Deine Woche auf einen Blick, Gewichtsverlauf als Kurve und mein Feedback zuletzt.'],
+      ['Tagesprotokoll', 'Gewicht, Schritte, Schlaf, Laune, Hunger, Stress, Wasser und Cardio. Speichert von allein.'],
+      ['Wochen-Check-in', 'Fotos in 8 Posen, 11 Werte, deine Fragen an mich. Öffnet an deinem festen Check-in-Tag.'],
+      ['Ernährungsplan', 'Deine Mahlzeiten mit Grammangaben und Makros, zum Abhaken.'],
+      ['Supplemente & Medikamente', 'Was du nimmst, wie viel und wann. Plus meine Produktempfehlungen.'],
+      ['Trainingsplan', 'Deine Trainingstage mit allen Übungen, Sätzen und Wiederholungen.'],
+      ['Trainingstagebuch', 'Jeder Satz mit Gewicht und Wiederholungen. Zeigt dir, wie viele Sätze du gesteigert hast.'],
+      ['Übungen', '73 Übungen als Animation mit Erklärung: Griff, Ablauf, häufige Fehler, meine Tipps.'],
+      ['Ausführung', 'Pro Übung ein Video hochladen, ich gebe dir mittwochs Feedback.'],
+      ['Blutbild', 'Über 80 Werte mit Referenzbereich und Verlauf, Abweichungen sind rot markiert.'],
+      ['Zahlungen', 'Deine Rechnungen, offen oder bezahlt, alles nachvollziehbar.']
     ],
     steps: [
       ['Anfrage', 'Du füllst das kurze Anfrage-Formular aus (2 Minuten).'],
-      ['Kurzes Gespräch', 'Wir klären, ob das Coaching zu dir passt.'],
-      ['Fragebogen', 'Du bekommst deinen Zugang zur App und füllst einmal deinen Fragebogen aus.'],
-      ['Dein Plan', 'Innerhalb weniger Tage steht dein Ernährungs- und Trainingsplan in der App.'],
+      ['Kurzes Gespräch', 'Wir klären, ob das Coaching zu dir passt. Wenn nicht, sage ich das ehrlich.'],
+      ['Fragebogen', 'Du bekommst deinen Zugang zur App und füllst einmal 38 Fragen aus: Ziele, Training, Gesundheit, Ernährung.'],
+      ['Dein Plan', 'Innerhalb weniger Tage stehen dein Ernährungs- und Trainingsplan in der App.'],
       ['Jede Woche besser', 'Check-in, Feedback, Anpassungen. Bis du da bist, wo du hinwillst.']
     ],
     week: [
-      ['Jeden Tag', 'Tagesprotokoll ausfüllen (2 Minuten) und Training eintragen.'],
-      ['Mittwoch', 'Ausführungs-Check: Videos hochladen, wenn du Feedback zur Technik willst.'],
-      ['Dein Check-in-Tag', 'Formbilder und Fragen. Ich antworte und passe deinen Plan an.']
+      ['Jeden Tag', 'Tagesprotokoll ausfüllen (2 Minuten) und dein Training eintragen.'],
+      ['Mittwoch', 'Ausführungs-Check: Technik-Videos hochladen, ich schaue sie mir an.'],
+      ['Dein Check-in-Tag', 'Formbilder, Werte und Fragen. Ich antworte und passe deinen Plan an.']
     ],
     faq: [
       ['Für wen ist das Coaching?', 'Für alle, die ernsthaft Muskeln aufbauen oder Fett verlieren wollen, egal ob Anfänger oder schon länger dabei. Du brauchst Zugang zu einem Fitnessstudio.'],
-      ['Wie läuft die Bezahlung?', 'Monatlich per Überweisung. Die Rechnung findest du direkt in der App.'],
       ['Welches Paket soll ich nehmen?', 'Alle Pakete haben denselben Inhalt. Für echte Veränderung brauchst du ein paar Monate, deshalb ist 6 oder 12 Monate am sinnvollsten und auch günstiger.'],
       ['Wie lange muss ich mindestens dabei sein?', 'Je nach Paket 3, 6 oder 12 Monate.'],
+      ['Wie läuft die Bezahlung?', 'Monatlich per Überweisung. Die Rechnung findest du direkt in der App.'],
       ['Muss ich Kalorien zählen?', 'Du bekommst einen Plan mit Grammangaben. Du musst nicht selbst rechnen, nur abwiegen.'],
-      ['Gibt es das auch als App?', 'Ja. Die Academy läuft im Browser und lässt sich wie eine App auf den Homescreen legen.']
+      ['Muss ich jeden Tag etwas eintragen?', 'Das Tagesprotokoll dauert zwei Minuten und speichert von allein. Je mehr du einträgst, desto genauer kann ich deinen Plan steuern.'],
+      ['Brauche ich die App auf dem Handy?', 'Sie läuft im Browser und lässt sich auf den Startbildschirm legen, dann fühlt es sich an wie eine normale App. Du musst nichts installieren.'],
+      ['Was passiert mit meinen Daten?', 'Deine Daten, Fotos und Videos sind privat. Nur du und ich sehen sie. Beendest du das Coaching, wird alles gelöscht.']
     ]
   },
 
