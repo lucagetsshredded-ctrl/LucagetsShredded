@@ -93,7 +93,7 @@
       $('spons').addEventListener('click', async e => { const b = e.target.closest('[data-code]'); if (!b) return; const sm = b.querySelector('small');
         try { await navigator.clipboard.writeText(b.dataset.code); sm.textContent = 'Kopiert ✓'; } catch (err) { sm.textContent = 'Code: ' + b.dataset.code; } setTimeout(() => { sm.textContent = 'Tippen zum Kopieren'; }, 3000); });
       $('sponsors').hidden = false;
-    }
+    } else $('sponsors').remove();
     $('supp-count').textContent = `${S.supplements.length} Supplements`;
     $('supp-cats').textContent = new Set(S.supplements.map(p => p.cat)).size;
     $('about-text').textContent = S.about.text;

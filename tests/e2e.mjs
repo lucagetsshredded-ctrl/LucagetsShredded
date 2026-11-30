@@ -36,7 +36,7 @@ try {
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-start.png'), fullPage: true });
   check((await site.$$('.prod, .sp, .pimg')).length === 0, 'Startseite: keine Produktbilder');
   check((await site.textContent('a.m-supp')).includes('18 Supplements in 6 Kategorien'), 'Startseite: Stack-Link');
-  check(await site.isVisible('#sponsors') && (await site.textContent('#spons')).includes('GN Laboratories'), 'Startseite: Sponsoren direkt unter den Socials');
+  check(!(await site.isVisible('#sponsors')) && !(await site.textContent('body')).includes('Sponsor'), 'Startseite: kein Sponsoren-Bereich (aktuell keine Sponsoren)');
   check(await site.evaluate(() => { const s = document.getElementById('socials'), m = document.querySelector('.more'); return !!(s.compareDocumentPosition(m) & 4) && s.getBoundingClientRect().top < innerHeight; }), 'Startseite: Socials im ersten Bild, Über mich/Ziele weiter unten');
   check(await site.evaluate(() => document.querySelector('#stats .stat b').textContent === '18'), 'Startseite: Zahlen stehen sofort da (kein Hochzählen)');
   check(await site.isVisible('#phase') && (await site.textContent('#phase')).includes('Reverse-Diät') && (await site.textContent('#phase')).includes('kcal am Tag') && (await site.textContent('#phase-meta')).includes('Kohlenhydrate') && (await site.textContent('#phase-micro')).includes('Magnesium') && (await site.textContent('#phase-goals')).includes('95 kg') && (await site.textContent('#phase-big')).includes('Classic Physique') && !(await site.textContent('#phase-goals')).includes('Classic'), 'Startseite: Ziele im Aufbau + großes Ziel getrennt');

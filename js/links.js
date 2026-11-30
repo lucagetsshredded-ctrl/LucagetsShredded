@@ -16,9 +16,9 @@ window.SITE = {
 
   // Sponsoren & Partner: stehen auf der Startseite direkt unter den Socials.
   // name, text (ein Satz), url (Shop-Link), code (Rabattcode, leer = wird nicht angezeigt), more (optional: Link zu einer Unterseite)
-  sponsors: [
-    { name: 'GN Laboratories', text: 'Alle meine Supplements sind von GN.', url: 'https://www.gnlaboratories.com', code: '', more: ['supplement-stack', 'Was ich davon nehme'] }
-  ],
+  // Aktuell keine Sponsoren: Liste leer = Bereich wird nicht angezeigt.
+  // Beispiel für später: { name: 'Firma', text: 'Ein Satz dazu.', url: 'https://...', code: 'LUCA10' }
+  sponsors: [],
 
   // Supplements (GN Laboratories) – dose = Dosierung, note = kleiner Hinweis darunter (optional)
   discountCode: '',     // z. B. 'LUCA10', sobald du einen hast
