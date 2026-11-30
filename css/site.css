@@ -306,3 +306,6 @@ button.srow:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .phase-in .bigoal{padding:10px 12px;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;gap:2px}
 .journey{margin-top:22px}.jt{font-size:14px;color:var(--mut);font-weight:600;margin:0 0 8px}
 .more .ba{max-width:420px}
+
+/* Handy: Eingabefelder mind. 16px, sonst zoomt iPhone-Safari beim Antippen rein */
+@media(max-width:700px){input,select,textarea{font-size:16px}}
