@@ -32,7 +32,7 @@ window.SITE = {
     ],
     per: 'pro Monat',
     terms: 'Bei allen Paketen ist alles drin. Je länger die Laufzeit, desto günstiger der Monat. Bezahlt wird monatlich.',
-    spots: 'Ich nehme nur wenige Leute gleichzeitig, damit jeder genug Zeit bekommt.',
+    spots: 'Begrenzte Plätze für höchste Coaching-Qualität.',
     cta: 'Jetzt anfragen',
     ctaUrl: 'https://forms.gle/GHdhdBWjUTKJTkr97',   // Anfrage-Formular (Google Forms)
     // Erstgespräch: Link zu deinem Terminplan (Google Kalender Terminplan, Calendly, cal.com …).
@@ -45,15 +45,15 @@ window.SITE = {
     homeList: [
       'Ernährungs- und Trainingsplan nach Maß',
       'Jede Woche Check-in mit persönlichem Feedback',
-      'Technik-Check: ich schaue mir deine Videos an',
-      '73 Übungen als Animation mit Erklärung',
+      'Technikanalyse: ich schaue mir deine Videos an',
+      'Übungsdatenbank, in der du jede Übung nachschlagen kannst',
       'Alles in deiner eigenen App, auch am Handy'
     ],
     included: [
       ['Ernährungsplan nach Maß', 'Kalorien, Makros und feste Mahlzeiten mit Grammangaben. Aufgebaut aus einer Datenbank mit über 140 Lebensmitteln, abgestimmt auf das, was du wirklich gerne isst.'],
       ['Trainingsplan nach Maß', 'Dein Split mit jeder Übung, Sätzen und Wiederholungen. Passend zu deinen Trainingstagen und deinem Studio.'],
       ['Wöchentlicher Check-in', 'Formbilder in 8 Posen, 11 Werte von Schlaf bis Motivation und deine Fragen. Du bekommst persönliches Feedback und dein Plan wird angepasst.'],
-      ['Ausführungs-Check', 'Jeden Mittwoch schaue ich mir deine Technik-Videos an und sage dir konkret, was du ändern sollst. Damit du sauber und verletzungsfrei trainierst.'],
+      ['Technikanalyse', 'Jeden Mittwoch schaue ich mir deine Videos an und sage dir konkret, was du ändern sollst. Damit du sauber und verletzungsfrei trainierst.'],
       ['Alles dokumentiert', 'Gewicht, Schritte, Schlaf, Wasser, jeder einzelne Satz. Du siehst sofort, ob du stärker wirst oder stehen bleibst.'],
       ['Supplemente mit Sinn', 'Was bei dir wirklich etwas bringt, mit Menge und Einnahmezeit. Kein Regal voll unnötiger Dosen.'],
       ['Blutwerte im Blick', 'Du trägst deine Blutbilder ein und siehst den Verlauf. Medizinische Entscheidungen bleiben bei deinem Arzt.'],
@@ -68,10 +68,10 @@ window.SITE = {
       ['Wochen-Check-in', 'Fotos in 8 Posen, 11 Werte, deine Fragen an mich. Öffnet an deinem festen Check-in-Tag.'],
       ['Ernährungsplan', 'Deine Mahlzeiten mit Grammangaben und Makros, zum Abhaken.'],
       ['Supplemente & Medikamente', 'Was du nimmst, wie viel und wann. Plus meine Produktempfehlungen.'],
-      ['Trainingsplan', 'Deine Trainingstage mit allen Übungen, Sätzen und Wiederholungen.'],
+      ['Trainingsplan', 'Deine Trainingstage mit allen Übungen, Sätzen, Wiederholungen, RIR und Satzpausen.'],
       ['Trainingstagebuch', 'Jeder Satz mit Gewicht und Wiederholungen. Zeigt dir, wie viele Sätze du gesteigert hast.'],
-      ['Übungen', '73 Übungen als Animation mit Erklärung: Griff, Ablauf, häufige Fehler, meine Tipps.'],
-      ['Ausführung', 'Pro Übung ein Video hochladen, ich gebe dir mittwochs Feedback.'],
+      ['Übungsdatenbank', 'Jede Übung zum Nachschlagen: Griff, Ablauf, häufige Fehler und meine Tipps.'],
+      ['Ausführung', 'Pro Übung ein Video hochladen. Du siehst alte und neue Aufnahmen nebeneinander und dazu mein Feedback.'],
       ['Blutbild', 'Über 80 Werte mit Referenzbereich und Verlauf, Abweichungen sind rot markiert.'],
       ['Zahlungen', 'Deine Rechnungen, offen oder bezahlt, alles nachvollziehbar.']
     ],
