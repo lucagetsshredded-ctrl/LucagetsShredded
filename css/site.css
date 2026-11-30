@@ -346,3 +346,6 @@ button.srow:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .co-app{display:grid;gap:8px;margin-top:10px}@media(min-width:640px){.co-app{grid-template-columns:1fr 1fr}}
 .co-a{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .co-a b{font-size:15px}.co-a span{color:var(--mut);font-size:13.5px}
+
+.co-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+#co-booknote{margin:0 0 4px}

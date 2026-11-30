@@ -160,6 +160,8 @@
     $('co-packs').innerHTML = K.packages.map(p => `<div class="co-pack${p.best ? ' best' : ''}">${p.best ? '<span class="co-badge">Beliebt</span>' : ''}<span class="co-len">${p.months} Monate</span><div class="co-amount"><b>${money(p.price)}</b><span>${esc(K.per)}</span></div><span class="muted small">Mindestlaufzeit ${p.months} Monate</span></div>`).join('');
     $('co-terms').textContent = K.terms; $('co-spots').textContent = K.spots || '';
     ['co-cta', 'co-cta2'].forEach(id => { $(id).textContent = K.cta + ' →'; if (safe(K.ctaUrl)) $(id).href = K.ctaUrl; });
+    if (safe(K.bookUrl)) { ['co-book', 'co-book2'].forEach(id => { $(id).textContent = K.book || 'Erstgespräch buchen'; $(id).href = K.bookUrl; $(id).hidden = false; });
+      if (K.bookNote) { $('co-booknote').textContent = K.bookNote; $('co-booknote').hidden = false; } }
     $('co-incl').innerHTML = K.included.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
     $('co-steps').innerHTML = K.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
     $('co-week').innerHTML = K.week.map(([t, d]) => `<div class="co-day"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');

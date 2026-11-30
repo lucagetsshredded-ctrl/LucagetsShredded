@@ -29,7 +29,9 @@ try {
   const site = await ctx.newPage(); site.on('pageerror', e => errors.push(e.message));
   await site.goto(BASE); await site.waitForTimeout(800);
   check(await site.isVisible('#tile-prot') && (await site.textContent('#tile-prot')).includes('Hamsters'), 'Startseite: Stack-Kachel (Steroide & Peptide) sichtbar');
-  check(await site.isVisible('#co-tile') && (await site.textContent('#co-tile')).includes('Ab 45 €'), 'Startseite: Coaching-Kachel direkt unter den Socials');
+  check(await site.isVisible('#co-tile') && (await site.textContent('#co-tile')).includes('Ab 45 €'), 'Startseite: Coaching-Kachel sichtbar');
+  check(await site.evaluate(() => { const c = document.getElementById('co-tile'), s = document.getElementById('socials'); return !!(c.compareDocumentPosition(s) & 4); }), 'Startseite: Coaching steht ganz oben, über den Socials');
+  check(await site.evaluate(() => document.getElementById('co-book') === null || document.getElementById('co-book').hidden), 'Coaching: Buchen-Knopf bleibt aus, solange kein Termin-Link hinterlegt ist');
   await site.click('#co-tile'); await site.waitForSelector('#co-incl li');
   const coT = await site.textContent('body');
   check((await site.$$('.co-pack')).length === 3 && coT.includes('55 €') && coT.includes('50 €') && coT.includes('45 €') && coT.includes('12 Monate') && coT.includes('Ausführungs-Check') && coT.includes('Wöchentlicher Check-in') && coT.includes('Ein klares System') && coT.includes('Get Shredded Academy') && coT.includes('Trainingstagebuch') && (await site.$$('.co-a')).length === 11 && (await site.$$('#co-steps li')).length === 5 && (await site.$$('#co-faq details')).length >= 4 && (await site.getAttribute('#co-cta', 'href')) === 'https://forms.gle/GHdhdBWjUTKJTkr97' && (await site.getAttribute('#co-cta2', 'href')) === 'https://forms.gle/GHdhdBWjUTKJTkr97', 'Coaching-Seite: 3 Pakete (55/50/45 €), Leistungen, Ablauf, FAQ, Anfrage-Knopf');

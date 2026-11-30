@@ -35,6 +35,11 @@ window.SITE = {
     spots: 'Ich nehme nur wenige Leute gleichzeitig, damit jeder genug Zeit bekommt.',
     cta: 'Jetzt anfragen',
     ctaUrl: 'https://forms.gle/GHdhdBWjUTKJTkr97',   // Anfrage-Formular (Google Forms)
+    // Erstgespräch: Link zu deinem Terminplan (Google Kalender Terminplan, Calendly, cal.com …).
+    // Leer lassen = der Knopf wird nicht angezeigt.
+    bookUrl: '',
+    book: 'Erstgespräch buchen',
+    bookNote: 'Kostenlos und unverbindlich, etwa 15 Minuten.',
     included: [
       ['Ernährungsplan nach Maß', 'Kalorien, Makros und feste Mahlzeiten mit Grammangaben. Aufgebaut aus einer Datenbank mit über 140 Lebensmitteln, abgestimmt auf das, was du wirklich gerne isst.'],
       ['Trainingsplan nach Maß', 'Dein Split mit jeder Übung, Sätzen und Wiederholungen. Passend zu deinen Trainingstagen und deinem Studio.'],
