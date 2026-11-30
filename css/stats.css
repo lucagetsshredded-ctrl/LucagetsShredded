@@ -1,0 +1,19 @@
+/* Nur fuer die Statistik-Seite */
+/* Statistik-Seite */
+.sctop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.snow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.snow b{font-size:38px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.sdiff{font-weight:700;font-size:13px;padding:2px 9px;border-radius:999px;background:#1c1c20;color:var(--mut)}
+.sdiff.up{color:var(--ok);background:#0f2a1f}.sdiff.down{color:#ff6b6b;background:#2d1313}
+.chips .chip{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chips .chip.on{background:var(--or);border-color:var(--or);color:#120700;font-weight:700}
+.sbars{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:14px}
+.sbar{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;height:100%}
+.sbar b{display:block;width:100%;background:linear-gradient(180deg,var(--or2),var(--or));border-radius:3px 3px 0 0;min-height:2px}
+.sbar span{font-size:9px;color:var(--mut);font-variant-numeric:tabular-nums}
+.slist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.slist li{position:relative;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:#0b0b0d;overflow:hidden}
+.slist li i{position:absolute;left:0;top:0;bottom:0;background:rgba(232,80,14,.18)}
+.slist li span,.slist li b{position:relative}
+.slist li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slist li b{font-variant-numeric:tabular-nums;flex:none}
