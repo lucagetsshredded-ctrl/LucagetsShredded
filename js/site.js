@@ -191,8 +191,11 @@
     const K = S.coaching, money = n => Number(n).toLocaleString('de-DE', { minimumFractionDigits: Number(n) % 1 ? 2 : 0 }) + ' €';
     $('co-claim').textContent = K.claim || '';
     $('co-intro').textContent = K.intro;
+    $('co-wt').textContent = K.whyTitle || 'Warum mit mir';
+    $('co-why').innerHTML = (K.why || []).map(([t, d]) => `<div class="co-w"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
     $('co-at').textContent = K.appTitle; $('co-atext').textContent = K.appText;
     $('co-app').innerHTML = K.app.map(([t, d]) => `<div class="co-a"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+    if (K.appNote) { $('co-anote').textContent = K.appNote; $('co-anote').hidden = false; }
     $('co-packs').innerHTML = K.packages.map(p => `<div class="co-pack${p.best ? ' best' : ''}">${p.best ? '<span class="co-badge">Beliebt</span>' : ''}<span class="co-len">${p.months} Monate</span><div class="co-amount"><b>${money(p.price)}</b><span>${esc(K.per)}</span></div><span class="muted small">Mindestlaufzeit ${p.months} Monate</span></div>`).join('');
     $('co-terms').textContent = K.terms; $('co-spots').textContent = K.spots || '';
     ['co-cta', 'co-cta2'].forEach(id => { $(id).textContent = K.cta + ' →'; if (safe(K.ctaUrl)) $(id).href = K.ctaUrl; });

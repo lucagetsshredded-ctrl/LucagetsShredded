@@ -343,6 +343,9 @@ button.srow:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 @media(max-width:700px){input,select,textarea{font-size:16px}}
 
 .co-claim{font-size:clamp(19px,4.5vw,24px);font-weight:800;margin:0 0 8px;line-height:1.25}
+.co-why{display:grid;gap:10px;margin-top:10px}@media(min-width:700px){.co-why{grid-template-columns:1fr 1fr}}
+.co-w{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.co-w span{color:var(--mut);font-size:14px;line-height:1.5}
 .co-app{display:grid;gap:8px;margin-top:10px}@media(min-width:640px){.co-app{grid-template-columns:1fr 1fr}}
 .co-a{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .co-a b{font-size:15px}.co-a span{color:var(--mut);font-size:13.5px}
