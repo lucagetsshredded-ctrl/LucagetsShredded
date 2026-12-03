@@ -307,5 +307,64 @@ button.srow:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .journey{margin-top:22px}.jt{font-size:14px;color:var(--mut);font-weight:600;margin:0 0 8px}
 .more .ba{max-width:420px}
 
+/* Coaching */
+.co-tile{display:flex;flex-direction:column;gap:2px;max-width:520px;margin:14px auto 0;background:var(--card);border:1px solid var(--or);border-radius:14px;padding:16px 18px;text-decoration:none}
+.co-tile b{font-size:19px;font-weight:800}.co-tile .go{color:var(--or2);font-weight:700;font-size:14px;margin-top:6px}
+.co-tile[hidden]{display:none}
+.co-price{margin:18px 0 6px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.co-amount{display:flex;align-items:baseline;gap:6px}.co-amount b{font-size:40px;font-weight:800;line-height:1}.co-amount span{color:var(--mut)}
+.co-price .muted{margin:0}
+.co-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+@media(min-width:700px){.co-list{grid-template-columns:1fr 1fr}}
+.co-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.co-list li b::before{content:"✓ ";color:var(--ok)}.co-list li span{color:var(--mut);font-size:14px}
+.co-steps{list-style:none;counter-reset:s;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.co-steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;column-gap:12px;align-items:start}
+.co-steps li::before{content:counter(s);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--or);color:#120700;font-weight:800;display:grid;place-items:center}
+.co-steps li span{color:var(--mut);font-size:14px}
+.co-week{display:grid;gap:8px;margin-top:10px}@media(min-width:700px){.co-week{grid-template-columns:repeat(3,1fr)}}
+.co-day{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}.co-day span{color:var(--mut);font-size:14px}
+.co-faq{margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.co-faq details{border-top:1px solid var(--line)}.co-faq details:first-child{border-top:0}
+.co-faq summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.co-faq summary::-webkit-details-marker{display:none}.co-faq summary::after{content:"+";color:var(--mut)}.co-faq details[open] summary::after{content:"–"}
+.co-faq p{margin:0;padding:0 16px 14px;color:var(--mut);font-size:14px}
+.co-end{margin:26px 0 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.co-end b{font-size:20px}.co-end p{margin:0 0 6px}
+
+.co-packs{display:grid;gap:10px;margin:10px 0 12px}@media(min-width:640px){.co-packs{grid-template-columns:repeat(3,1fr)}}
+.co-pack{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.co-pack.best{border-color:var(--or)}
+.co-badge{position:absolute;top:-10px;right:14px;background:var(--or);color:#120700;font-weight:800;font-size:11px;border-radius:999px;padding:3px 10px;text-transform:uppercase;letter-spacing:1px}
+.co-len{font-weight:700;color:var(--or2)}
+.co-pack .co-amount b{font-size:34px}
+#co-terms{margin:4px 0 12px}#co-spots{margin-top:10px}
+
 /* Handy: Eingabefelder mind. 16px, sonst zoomt iPhone-Safari beim Antippen rein */
 @media(max-width:700px){input,select,textarea{font-size:16px}}
+
+.co-claim{font-size:clamp(19px,4.5vw,24px);font-weight:800;margin:0 0 8px;line-height:1.25}
+.co-why{display:grid;gap:10px;margin-top:10px}@media(min-width:700px){.co-why{grid-template-columns:1fr 1fr}}
+.co-w{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.co-w span{color:var(--mut);font-size:14px;line-height:1.5}
+.co-app{display:grid;gap:8px;margin-top:10px}@media(min-width:640px){.co-app{grid-template-columns:1fr 1fr}}
+.co-a{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.co-a b{font-size:15px}.co-a span{color:var(--mut);font-size:13.5px}
+
+.co-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+#co-booknote{margin:0 0 4px}
+
+/* Coaching-Block oben auf der Startseite */
+.cohome{background:var(--card);border:1px solid var(--or);border-radius:18px;padding:20px;margin:0 auto 16px;max-width:620px}
+.cohome[hidden]{display:none}
+.cohome h2{margin:4px 0 8px;font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.1}
+.cohome-p{color:var(--mut);margin:0 0 14px}
+.cohome-ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.cohome-ba figure{margin:0;position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;background:#000}
+.cohome-ba img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.cohome-ba figcaption{position:absolute;left:8px;bottom:8px;background:rgba(5,5,5,.75);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px}
+.cohome-ba figcaption.now{background:var(--or);color:#120700}
+.cohome-l{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px}
+.cohome-l li{padding-left:24px;position:relative;font-size:15px}
+.cohome-l li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.cohome-b{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cohome-b .btn{flex:1;min-width:150px;text-align:center}

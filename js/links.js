@@ -20,6 +20,92 @@ window.SITE = {
   // Beispiel für später: { name: 'Firma', text: 'Ein Satz dazu.', url: 'https://...', code: 'LUCA10' }
   sponsors: [],
 
+  // 1:1 Coaching (Seite /coaching + Kachel auf der Startseite)
+  coaching: {
+    claim: 'Ein klares System statt Zettelwirtschaft.',
+    intro: 'Andere Coaches schicken dir eine Excel-Tabelle oder ein Google-Dokument. Ich habe mir meine eigene Coaching-App gebaut: die Get Shredded Academy. Dein Plan, dein Fortschritt und mein Feedback laufen komplett darüber, direkt auf deinem Handy. Du siehst jede Woche schwarz auf weiß, ob es vorangeht.',
+    // Pakete: Mindestlaufzeit in Monaten + Preis pro Monat. best = als Empfehlung markiert
+    packages: [
+      { months: 3,  price: 65 },
+      { months: 6,  price: 55, best: true },
+      { months: 12, price: 50 }
+    ],
+    per: 'pro Monat',
+    terms: 'Bei allen Paketen ist alles drin. Je länger die Laufzeit, desto günstiger der Monat. Bezahlt wird monatlich. Nach der Mindestlaufzeit verlängert es sich immer um einen Monat und ist monatlich kündbar.',
+    spots: 'Begrenzte Plätze für höchste Coaching-Qualität.',
+    // Warum mit mir
+    whyTitle: 'Warum mit mir',
+    why: [
+      ['Eine eigene App statt Excel', 'Die meisten Coaches arbeiten mit Excel-Tabellen, Google-Dokumenten oder PDFs. Ich habe mir meine eigene App gebaut und entwickle sie ständig weiter. Das gibt es bei kaum einem anderen Coach in dieser Preisklasse.'],
+      ['Ich mache es selbst und zeige es offen', 'Auf dieser Seite findest du meinen eigenen Trainingsplan, meine Ernährung, meine Supplemente und mein Protokoll. Ich verlange von dir nichts, was ich nicht selbst durchziehe.'],
+      ['Technik wird wirklich geprüft', 'Jede Woche schaue ich mir deine Videos an, Übung für Übung. Du siehst deine alte und deine neue Aufnahme nebeneinander und dazu, was du konkret ändern sollst.'],
+      ['Ehrlich statt Versprechen', 'Ich sage dir vorher, wenn ich glaube, dass das Coaching nicht zu dir passt. Und ich sage dir im Coaching, wenn etwas nicht läuft, statt dich bei Laune zu halten.']
+    ],
+    cta: 'Jetzt anfragen',
+    ctaUrl: 'https://forms.gle/GHdhdBWjUTKJTkr97',   // Anfrage-Formular (Google Forms)
+    // Erstgespräch: Link zu deinem Terminplan (Google Kalender Terminplan, Calendly, cal.com …).
+    // Leer lassen = der Knopf wird nicht angezeigt.
+    bookUrl: '',
+    book: 'Erstgespräch buchen',
+    bookNote: 'Kostenlos und unverbindlich, etwa 15 Minuten.',
+    // Kurzfassung für den Block oben auf der Startseite
+    homeText: 'Ich habe das selbst durchgezogen und zeige dir genau, wie es geht. Ernährung, Training und Fortschritt laufen über meine eigene Coaching-App, nicht über Excel-Tabellen wie bei den meisten anderen.',
+    homeList: [
+      'Ernährungs- und Trainingsplan nach Maß',
+      'Jede Woche Check-in mit persönlichem Feedback',
+      'Eigener Trainingstracker: jeder Satz, jede Steigerung',
+      'Ich korrigiere deine Ausführung, bis sie sitzt',
+      'Übungsdatenbank mit Erklärvideos zu jeder Übung',
+      'Blutwerte eintragen und den Verlauf sehen',
+      'Meine eigene Coaching-App, direkt auf deinem Handy'
+    ],
+    included: [
+      ['Ernährungsplan nach Maß', 'Kalorien, Makros und feste Mahlzeiten mit Grammangaben. Aufgebaut aus dem, was du wirklich gerne isst. Sag mir, was bei dir auf den Tisch kommt, und der Plan wird darum herum gebaut.'],
+      ['Trainingsplan nach Maß', 'Dein Split mit jeder Übung, Sätzen und Wiederholungen. Passend zu deinen Trainingstagen und deinem Studio.'],
+      ['Wöchentlicher Check-in', 'Formbilder in 8 Posen, 11 Werte von Schlaf bis Motivation und deine Fragen. Du bekommst persönliches Feedback und dein Plan wird angepasst.'],
+      ['Wir korrigieren deine Ausführung, bis sie sitzt', 'Du schickst mir jede Woche Videos von deinem Training. Ich schaue mir jede Übung an und sage dir genau, an welcher Stelle du was verbessern musst. So lange, bis die Technik wirklich sitzt.'],
+      ['Eigener Trainingstracker', 'Du trägst jeden Satz mit Gewicht und Wiederholungen direkt im Studio ein. Die App rechnet dir sofort vor, bei wie vielen Sätzen du dich gegenüber dem letzten Mal gesteigert hast. Kein Notizbuch, kein Raten, du siehst schwarz auf weiß, ob du stärker wirst oder stehen bleibst.'],
+      ['Supplemente mit Sinn', 'Was bei dir wirklich etwas bringt, mit Menge und Einnahmezeit. Kein Regal voll unnötiger Dosen.'],
+      ['Blutwerte im Blick', 'Du trägst deine Blutbilder ein, über 80 Werte von Leber und Nieren über Blutfette und Hormone bis zum Blutbild. Jeder Wert hat seinen Referenzbereich, Abweichungen sind rot markiert, und du siehst den Verlauf über alle Abnahmen hinweg. Wir schauen gemeinsam drauf, medizinische Entscheidungen bleiben bei deinem Arzt.'],
+      ['Übungsdatenbank mit Erklärvideos', 'Zu jeder Übung siehst du die Bewegung, dazu Ausgangsposition, Griff, Ablauf Schritt für Schritt, Tempo, Bewegungsumfang, Atmung, die häufigsten Fehler und meine Tipps. Du musst nie wieder im Studio raten, wie etwas geht.'],
+      ['Kurzer Draht', 'Fragen zwischendurch einfach per WhatsApp. Größere Themen klären wir beim Check-in in Ruhe.']
+    ],
+    // Die Bereiche der App (Get Shredded Academy)
+    appTitle: 'Meine eigene App: die Get Shredded Academy',
+    appText: 'Keine Excel-Tabelle, kein Google-Dokument, kein PDF, das du nach zwei Wochen nicht mehr findest. Ich habe die Academy selbst programmiert, genau für die Art, wie ich coache, und entwickle sie ständig weiter. Als Coaching-Klient bekommst du deinen eigenen Zugang. Sie läuft direkt auf deinem Handy, du musst nichts installieren und nichts extra bezahlen.',
+    app: [
+      ['Dein Plan', 'Ernährung und Training, immer aktuell und immer in der Tasche. Kein Suchen, kein altes PDF.'],
+      ['Dein Trainingstracker', 'Jeden Satz direkt im Studio eintragen. Die App zeigt dir sofort, wo du dich gesteigert hast.'],
+      ['Dein Fortschritt', 'Gewicht, Schritte, Schlaf und Wasser. Du siehst sofort, ob es vorangeht oder ob du stehen bleibst.'],
+      ['Dein Check-in', 'Einmal pro Woche Formbilder, Werte und deine Fragen. Ich antworte persönlich und passe deinen Plan an.'],
+      ['Deine Ausführung', 'Technik-Videos hochladen und meine Korrektur direkt daneben sehen.'],
+      ['Deine Werte', 'Blutbilder eintragen und den Verlauf über alle Abnahmen verfolgen.']
+    ],
+    appNote: 'Was im Detail alles drinsteckt, siehst du, wenn du dabei bist.',
+    steps: [
+      ['Anfrage', 'Du füllst das kurze Anfrage-Formular aus (2 Minuten).'],
+      ['Kurzes Gespräch', 'Wir klären, ob das Coaching zu dir passt. Wenn nicht, sage ich das ehrlich.'],
+      ['Fragebogen', 'Du bekommst deinen Zugang zur App und füllst einmal 38 Fragen aus: Ziele, Training, Gesundheit, Ernährung.'],
+      ['Dein Plan', 'Innerhalb weniger Tage stehen dein Ernährungs- und Trainingsplan in der App.'],
+      ['Jede Woche besser', 'Check-in, Feedback, Anpassungen. Bis du da bist, wo du hinwillst.']
+    ],
+    week: [
+      ['Jeden Tag', 'Tagesprotokoll ausfüllen (2 Minuten) und dein Training eintragen.'],
+      ['Mittwoch', 'Ausführungs-Check: Technik-Videos hochladen, ich schaue sie mir an.'],
+      ['Dein Check-in-Tag', 'Formbilder, Werte und Fragen. Ich antworte und passe deinen Plan an.']
+    ],
+    faq: [
+      ['Für wen ist das Coaching?', 'Für alle, die ernsthaft Muskeln aufbauen oder Fett verlieren wollen, egal ob Anfänger oder schon länger dabei. Du brauchst Zugang zu einem Fitnessstudio.'],
+      ['Welches Paket soll ich nehmen?', 'Alle Pakete haben denselben Inhalt. Für echte Veränderung brauchst du ein paar Monate, deshalb ist 6 oder 12 Monate am sinnvollsten und auch günstiger.'],
+      ['Wie lange muss ich mindestens dabei sein?', 'Je nach Paket 3, 6 oder 12 Monate. Danach läuft es monatlich weiter und verlängert sich immer nur um einen Monat, solange du nicht kündigst. Du musst dich also nie wieder für mehrere Monate festlegen.'],
+      ['Wie läuft die Bezahlung?', 'Monatlich per Überweisung. Die Rechnung findest du direkt in der App.'],
+      ['Muss ich Kalorien zählen?', 'Du bekommst einen Plan mit Grammangaben. Du musst nicht selbst rechnen, nur abwiegen.'],
+      ['Muss ich jeden Tag etwas eintragen?', 'Das Tagesprotokoll dauert zwei Minuten und speichert von allein. Je mehr du einträgst, desto genauer kann ich deinen Plan steuern.'],
+      ['Brauche ich die App auf dem Handy?', 'Sie läuft im Browser und lässt sich auf den Startbildschirm legen, dann fühlt es sich an wie eine normale App. Du musst nichts installieren.'],
+      ['Was passiert mit meinen Daten?', 'Deine Daten, Fotos und Videos sind privat. Nur du und ich sehen sie. Beendest du das Coaching, wird alles gelöscht.']
+    ]
+  },
+
   // Supplements (GN Laboratories) – dose = Dosierung, note = kleiner Hinweis darunter (optional)
   discountCode: '',     // z. B. 'LUCA10', sobald du einen hast
   supplementCategories: ['Protein & Carbs', 'Leistung', 'Organe & Gesundheit', 'Vitamine & Mineralien', 'Schlaf & Stress', 'Sonstiges'],

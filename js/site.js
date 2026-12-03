@@ -117,6 +117,14 @@
       catch (err) { sm.textContent = 'Name: ' + b.dataset.copy; }
       setTimeout(() => { sm.textContent = 'Tippen zum Kopieren'; }, 3500);
     });
+    if (S.coaching && $('co-tile')) {
+      const K = S.coaching;
+      $('co-tile-t').textContent = `Ab ${Math.min(...K.packages.map(p => p.price)).toLocaleString('de-DE')} € ${K.per} · ${K.spots || ''}`.trim();
+      $('co-home-text').textContent = K.homeText || K.intro;
+      $('co-home-list').innerHTML = (K.homeList || []).map(x => `<li>${esc(x)}</li>`).join('');
+      if (safe(K.bookUrl)) { const b = $('co-home-book'); b.textContent = K.book || 'Erstgespräch buchen'; b.href = K.bookUrl; b.hidden = false; }
+      $('co-tile').hidden = false;
+    }
     const SP = (S.sponsors || []).filter(x => x.name && safe(x.url));
     if (SP.length) {
       $('spons').innerHTML = SP.map((x, i) => { const code = x.code || (/GN/i.test(x.name) ? S.discountCode : '');
@@ -179,6 +187,26 @@
     $('macros').innerHTML = [[N.kcal.toLocaleString('de-DE'), 'kcal'], [N.p + ' g', 'Protein'], [N.c + ' g', 'Kohlenhydrate'], [N.f + ' g', 'Fett'], N.fiber ? [N.fiber + ' g', 'Ballaststoffe'] : null, [N.water, 'Wasser']].filter(Boolean).map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
     if (N.micros && N.micros.length && $('micros')) { $('micros').innerHTML = microHTML(N); $('micros').hidden = false; }
     $('meals').innerHTML = N.meals.map(m => `<section class="card meal">${m.time ? `<span class="mtime">ca. ${esc(m.time)} Uhr</span>` : ''}<h2>${esc(m.name)}</h2><ul>${m.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${m.note ? `<p class="muted">${esc(m.note)}</p>` : ''}</section>`).join('');
+  }
+
+  if (page === 'coaching' && S.coaching) {
+    const K = S.coaching, money = n => Number(n).toLocaleString('de-DE', { minimumFractionDigits: Number(n) % 1 ? 2 : 0 }) + ' €';
+    $('co-claim').textContent = K.claim || '';
+    $('co-intro').textContent = K.intro;
+    $('co-wt').textContent = K.whyTitle || 'Warum mit mir';
+    $('co-why').innerHTML = (K.why || []).map(([t, d]) => `<div class="co-w"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+    $('co-at').textContent = K.appTitle; $('co-atext').textContent = K.appText;
+    $('co-app').innerHTML = K.app.map(([t, d]) => `<div class="co-a"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+    if (K.appNote) { $('co-anote').textContent = K.appNote; $('co-anote').hidden = false; }
+    $('co-packs').innerHTML = K.packages.map(p => `<div class="co-pack${p.best ? ' best' : ''}">${p.best ? '<span class="co-badge">Beliebt</span>' : ''}<span class="co-len">${p.months} Monate</span><div class="co-amount"><b>${money(p.price)}</b><span>${esc(K.per)}</span></div><span class="muted small">Mindestlaufzeit ${p.months} Monate</span></div>`).join('');
+    $('co-terms').textContent = K.terms; $('co-spots').textContent = K.spots || '';
+    ['co-cta', 'co-cta2'].forEach(id => { $(id).textContent = K.cta + ' →'; if (safe(K.ctaUrl)) $(id).href = K.ctaUrl; });
+    if (safe(K.bookUrl)) { ['co-book', 'co-book2'].forEach(id => { $(id).textContent = K.book || 'Erstgespräch buchen'; $(id).href = K.bookUrl; $(id).hidden = false; });
+      if (K.bookNote) { $('co-booknote').textContent = K.bookNote; $('co-booknote').hidden = false; } }
+    $('co-incl').innerHTML = K.included.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+    $('co-steps').innerHTML = K.steps.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+    $('co-week').innerHTML = K.week.map(([t, d]) => `<div class="co-day"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+    $('co-faq').innerHTML = K.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   }
 
   if (page === 'supps') {
