@@ -26,9 +26,9 @@ window.SITE = {
     intro: 'Andere Coaches schicken dir eine Excel-Tabelle oder ein Google-Dokument. Ich habe mir meine eigene Coaching-App gebaut: die Get Shredded Academy. Dein Plan, dein Fortschritt und mein Feedback laufen komplett darüber, direkt auf deinem Handy. Du siehst jede Woche schwarz auf weiß, ob es vorangeht.',
     // Pakete: Mindestlaufzeit in Monaten + Preis pro Monat. best = als Empfehlung markiert
     packages: [
-      { months: 3,  price: 55 },
-      { months: 6,  price: 50, best: true },
-      { months: 12, price: 45 }
+      { months: 3,  price: 65 },
+      { months: 6,  price: 55, best: true },
+      { months: 12, price: 50 }
     ],
     per: 'pro Monat',
     terms: 'Bei allen Paketen ist alles drin. Je länger die Laufzeit, desto günstiger der Monat. Bezahlt wird monatlich. Nach der Mindestlaufzeit verlängert es sich immer um einen Monat und ist monatlich kündbar.',
