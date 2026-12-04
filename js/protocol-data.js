@@ -1,6 +1,15 @@
 // Mein Protokoll (fest eingebaut, öffentlich). Neue Einträge über /eintragen kommen live dazu.
 // Format: day (JJJJ-MM-TT), substance, category (Peptid/Steroid), dose, unit, note
-window.PROTOCOL = [{"day":"2026-11-29","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
+window.PROTOCOL = [{"day":"2026-12-04","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
+{"day":"2026-12-04","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
+{"day":"2026-12-03","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
+{"day":"2026-12-03","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
+{"day":"2026-12-02","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
+{"day":"2026-12-02","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
+{"day":"2026-12-01","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
+{"day":"2026-12-01","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
+{"day":"2026-11-30","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
+{"day":"2026-11-29","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
 {"day":"2026-11-29","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
 {"day":"2026-11-28","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
 {"day":"2026-11-27","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
