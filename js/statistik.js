@@ -21,7 +21,7 @@
 
   async function load() {
     const since = iso(addDays(td(), -89));
-    const r = await sb.from('page_views').select('at,path,kind,label,ref').gte('at', since).order('at', { ascending: false }).limit(20000);
+    const r = await sb.from('page_views').select('at,path,kind,label,ref,city,region,country').gte('at', since).order('at', { ascending: false }).limit(20000);
     ROWS = r.error ? null : r.data;
     if (r.error) console.error(r.error);
   }
@@ -40,6 +40,8 @@
     const per = days.map(d => views.filter(x => x.at.slice(0, 10) === d).length), mx = Math.max(1, ...per);
     const avg = Math.round(views.length / range * 10) / 10;
     const bars = days.map((d, i) => `<div class="sbar" title="${dmy(d)}: ${per[i]}"><b style="height:${Math.round(per[i] / mx * 100)}%"></b><span>${per[i] || ''}</span></div>`).join('');
+    // Stadt + Bundesland zu einer Zeile zusammenziehen, z. B. "Düren (Nordrhein-Westfalen)"
+    const ort = x => ({ ort: !x.city ? '' : x.city + (x.region && x.region !== x.city ? ' (' + x.region + ')' : '') });
     const top = (arr, key, n) => { const m = {}; arr.forEach(x => { const k = (x[key] || '').trim(); if (k) m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n); };
     const list = (rows, empty) => { const max = Math.max(1, ...rows.map(r => r[1]));
       return rows.length ? `<ul class="slist">${rows.map(([k, n]) => `<li><i style="width:${Math.round(n / max * 100)}%"></i><span>${esc(NAMES[k] || k)}</span><b>${n}</b></li>`).join('')}</ul>` : `<p class="muted">${empty}</p>`; };
@@ -56,6 +58,9 @@
     </div>
     <h2 class="sec">Welche Bereiche</h2>
     <div class="card">${list(top(views, 'path', 12), 'Noch keine Aufrufe.')}</div>
+    <h2 class="sec">Woher die Besucher kommen</h2>
+    <div class="card">${list(top(views.map(ort), 'ort', 15), 'Noch keine Orte erfasst. Wird ab jetzt mitgezählt.')}
+    <p class="muted small" style="margin:10px 0 0">Stadt und Bundesland kommen von Cloudflare. IP-Adressen werden nicht abgefragt und nicht gespeichert.</p></div>
     <h2 class="sec">Was angeklickt wurde</h2>
     <div class="card">${list(top(clicks, 'label', 14), 'Noch keine Klicks.')}</div>
     <h2 class="sec">Woher die Leute kommen</h2>

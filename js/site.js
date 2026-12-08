@@ -8,19 +8,39 @@
   // ---- Besuche mitzählen ----
   // Absichtlich anonym: kein Cookie, keine Kennung, keine IP. Nur: welche Seite, wann,
   // und welcher Bereich angeklickt wurde. Steht so auch in der Datenschutzerklärung.
+  // Stadt/Region des Besuchers, von Cloudflare. Die IP-Adresse wird nie abgefragt,
+  // nie uebertragen und nie gespeichert. Einmal pro Sitzung geholt und gemerkt.
+  let GEO = null, geoWait = null;
+  function geo() {
+    if (GEO) return Promise.resolve(GEO);
+    if (geoWait) return geoWait;
+    try { const c = sessionStorage.getItem('lgs-geo'); if (c) { GEO = JSON.parse(c); return Promise.resolve(GEO); } } catch (e) { }
+    const leer = { city: '', region: '', country: '' };
+    geoWait = fetch('/api/geo', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : leer).catch(() => leer)
+      .then(g => {
+        GEO = { city: String(g.city || '').slice(0, 60), region: String(g.region || '').slice(0, 60), country: String(g.country || '').slice(0, 2) };
+        try { sessionStorage.setItem('lgs-geo', JSON.stringify(GEO)); } catch (e) { }
+        return GEO;
+      });
+    return geoWait;
+  }
+
   function track(kind, label) {
     const api = S.protocolApi; if (!api || !safe(api.url)) return;
     const path = (location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') || '/').slice(0, 120);
     // Woher der Besucher kam, nur die Domain (z. B. "instagram.com"), nicht die ganze Adresse
     let ref = '';
     try { const r = document.referrer; if (r && new URL(r).host !== location.host) ref = new URL(r).host.replace(/^www\./, '').slice(0, 60); } catch (e) { }
-    const body = JSON.stringify({ path, kind, label: String(label || '').slice(0, 80), ref });
     const url = `${api.url}/rest/v1/page_views`;
-    try {
-      fetch(url, { method: 'POST', keepalive: true, headers: { apikey: api.key, Authorization: 'Bearer ' + api.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body })
-        .then(r => { if (!r.ok) r.text().then(t => console.warn('Zählung fehlgeschlagen', r.status, t)); })
-        .catch(e => console.warn('Zählung fehlgeschlagen (Netzwerk)', e.message));
-    } catch (e) { }
+    geo().then(g => {
+      const body = JSON.stringify({ path, kind, label: String(label || '').slice(0, 80), ref, city: g.city, region: g.region, country: g.country });
+      try {
+        fetch(url, { method: 'POST', keepalive: true, headers: { apikey: api.key, Authorization: 'Bearer ' + api.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body })
+          .then(r => { if (!r.ok) r.text().then(t => console.warn('Zählung fehlgeschlagen', r.status, t)); })
+          .catch(e => console.warn('Zählung fehlgeschlagen (Netzwerk)', e.message));
+      } catch (e) { }
+    });
   }
   if (!/^(localhost|127\.)/.test(location.hostname) && location.protocol !== 'file:') {
     track('view', document.title.split(' – ')[0]);
