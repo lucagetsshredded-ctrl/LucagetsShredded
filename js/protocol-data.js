@@ -1,6 +1,16 @@
 // Mein Protokoll (fest eingebaut, öffentlich). Neue Einträge über /eintragen kommen live dazu.
 // Format: day (JJJJ-MM-TT), substance, category (Peptid/Steroid), dose, unit, note
-window.PROTOCOL = [{"day":"2026-12-04","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
+window.PROTOCOL = [{"day":"2026-12-08","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
+{"day":"2026-12-08","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
+{"day":"2026-12-07","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
+{"day":"2026-12-07","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
+{"day":"2026-12-07","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
+{"day":"2026-12-06","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
+{"day":"2026-12-06","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
+{"day":"2026-12-06","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
+{"day":"2026-12-05","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
+{"day":"2026-12-05","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
+{"day":"2026-12-04","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
 {"day":"2026-12-04","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
 {"day":"2026-12-03","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
 {"day":"2026-12-03","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},

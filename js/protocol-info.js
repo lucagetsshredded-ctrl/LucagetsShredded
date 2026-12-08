@@ -1,6 +1,12 @@
 // Kurzinfos zu den Wirkstoffen im Stack (allgemeine Fachinformationen, keine Empfehlung).
 // Neuer Wirkstoff? Einfach einen Block mit genau demselben Namen wie im Protokoll ergänzen.
 window.PROTOCOL_INFO = {
+  'Isotretinoin': {
+    what: 'Abkömmling von Vitamin A (Retinoid), als Kapsel gegen schwere Akne. Verkleinert die Talgdrüsen dauerhaft, dadurch produziert die Haut deutlich weniger Fett.',
+    main: ['Sehr wirksam gegen schwere und hartnäckige Akne', 'Weniger fettige Haut und kleinere Poren', 'Wirkt oft auch nach dem Absetzen weiter'],
+    side: ['Trockene Lippen, trockene Haut, trockene Augen und Nase, oft Nasenbluten', 'Leberwerte und Blutfette können steigen, beides gehört ins Blutbild', 'Gelenk- und Muskelschmerzen, Kraftwerte können zeitweise einbrechen', 'Lichtempfindliche Haut, schlechtere Wundheilung', 'Stimmungstiefs und depressive Verstimmungen sind beschrieben', 'Schwere Fehlbildungen beim ungeborenen Kind, deshalb strenge Vorgaben zur Verhütung'],
+    legal: 'Verschreibungspflichtiges Arzneimittel. Gehört ärztlich begleitet, inklusive regelmäßiger Blutkontrollen.'
+  },
   'Testosteron Propionat': {
     what: 'Kurz wirksame Form (Ester) des männlichen Sexualhormons Testosteron. Gehört zu den anabolen Steroiden. Wegen der kurzen Wirkdauer wird es meist täglich oder jeden zweiten Tag gespritzt.',
     main: ['Mehr Muskelaufbau und Kraft', 'Schnellere Regeneration', 'Mehr Libido und Antrieb'],

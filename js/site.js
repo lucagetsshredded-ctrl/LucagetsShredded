@@ -219,7 +219,7 @@
       if (e.dose != null && e.unit === s.unit) s.doses.push(+e.dose);
     });
     const order = ['Steroid', 'Peptid'], cats = [...new Set(Object.values(stack).map(s => s.cat))].sort((a, b) => (order.indexOf(a) + 1 || 9) - (order.indexOf(b) + 1 || 9));
-    const plural = { Steroid: 'Steroide', Peptid: 'Peptide' };
+    const plural = { Steroid: 'Steroide', Peptid: 'Peptide', Medikament: 'Medikamente' };
     $('pr-stack').innerHTML = cats.map(c => `<h3 class="h3">${esc(plural[c] || c)}</h3><div class="stack">${Object.entries(stack).filter(([, s]) => s.cat === c).sort((a, b) => b[1].last.localeCompare(a[1].last)).map(([n, s]) => {
       const lo = Math.min(...s.doses), hi = Math.max(...s.doses), active = s.last >= since;
       const range = s.doses.length ? (lo === hi ? fmt(lo) : `${fmt(lo)}–${fmt(hi)}`) + ' ' + s.unit : '–';
