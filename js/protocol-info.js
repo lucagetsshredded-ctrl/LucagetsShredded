@@ -7,6 +7,12 @@ window.PROTOCOL_INFO = {
     side: ['Trockene Lippen, trockene Haut, trockene Augen und Nase, oft Nasenbluten', 'Leberwerte und Blutfette können steigen, beides gehört ins Blutbild', 'Gelenk- und Muskelschmerzen, Kraftwerte können zeitweise einbrechen', 'Lichtempfindliche Haut, schlechtere Wundheilung', 'Stimmungstiefs und depressive Verstimmungen sind beschrieben', 'Schwere Fehlbildungen beim ungeborenen Kind, deshalb strenge Vorgaben zur Verhütung'],
     legal: 'Verschreibungspflichtiges Arzneimittel. Gehört ärztlich begleitet, inklusive regelmäßiger Blutkontrollen.'
   },
+  'Testosteron Enantat': {
+    what: 'Lang wirksame Form (Ester) des männlichen Sexualhormons Testosteron. Gehört zu den anabolen Steroiden. Wird wegen der langen Wirkdauer meist nur ein- bis zweimal pro Woche gespritzt.',
+    main: ['Mehr Muskelaufbau und Kraft', 'Schnellere Regeneration', 'Gleichmäßigerer Blutspiegel als bei Propionat, weniger Einstiche'],
+    side: ['Unterdrückt die körpereigene Testosteronproduktion, kann die Fruchtbarkeit senken', 'Akne, fettige Haut, bei Veranlagung Haarausfall', 'Wassereinlagerungen, steigender Blutdruck', 'Brustdrüsenwachstum (Gynäkomastie) über Umwandlung in Östrogen', 'Höherer Hämatokrit (dickeres Blut) und schlechtere Blutfette (HDL sinkt)', 'Wirkt lange nach, Nebenwirkungen lassen sich nicht schnell abstellen'],
+    legal: 'Verschreibungspflichtiges Arzneimittel. Ohne Rezept fällt es unter das Anti-Doping-Gesetz.'
+  },
   'Testosteron Propionat': {
     what: 'Kurz wirksame Form (Ester) des männlichen Sexualhormons Testosteron. Gehört zu den anabolen Steroiden. Wegen der kurzen Wirkdauer wird es meist täglich oder jeden zweiten Tag gespritzt.',
     main: ['Mehr Muskelaufbau und Kraft', 'Schnellere Regeneration', 'Mehr Libido und Antrieb'],

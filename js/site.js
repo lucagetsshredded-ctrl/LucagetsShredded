@@ -158,47 +158,7 @@
       $('phase').hidden = false;
     }
     $('stats').innerHTML = S.about.stats.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-    const tw = (S.training.week || []).filter(d => d !== 'Rest').length;
-    $('train-sum').textContent = `${S.training.days.map(d => d.name).join('/')}${tw ? ', ' + tw + '× pro Woche' : ''}`;
-    $('food-sum').textContent = `${S.nutrition.meals.length} Mahlzeiten am Tag`;
     fetchProt(1).then(r => { if (r.length) $('tile-prot').hidden = false; });
-  }
-
-  if (page === 'train') {
-    const T = S.training; $('tnote').textContent = T.note;
-    if (T.week) {
-      const WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], today = (new Date().getDay() + 6) % 7;
-      $('tweek').innerHTML = `<h2 class="sec">Meine Trainingswoche</h2><div class="tweek">${T.week.map((d, i) => `<div class="twd ${d === 'Rest' ? 'rest' : 'on'}${i === today ? ' today' : ''}"><span>${WD[i]}</span><b>${esc(d)}</b></div>`).join('')}</div><p class="muted small">Feste Tage, jede Woche gleich.</p>`;
-    }
-    const A = window.EXANIM;
-    $('tdays').innerHTML = (A ? `<p class="muted small exhint">▶ Tippe auf eine Übung, um zu sehen, wie sie ausgeführt wird.</p>` : '') + T.days.map(d => `<section class="card tday"><span class="kicker">${esc(d.sub)}</span><h2>${esc(d.name)}</h2><ol>${d.ex.map(([n, s, r]) => A && A.has(n)
-      ? `<li><button type="button" class="exbtn" data-ex="${esc(n)}" data-sr="${s} × ${esc(r)}"><span>${esc(n)}</span><i aria-hidden="true">▶</i></button><b>${s} × ${esc(r)}</b></li>`
-      : `<li><span>${esc(n)}</span><b>${s} × ${esc(r)}</b></li>`).join('')}</ol><p class="muted">${d.ex.reduce((n, e) => n + e[1], 0)} Arbeitssätze</p></section>`).join('');
-    if (A) {
-      // Fenster mit der Animation
-      document.body.insertAdjacentHTML('beforeend', `<div class="exm" id="exm" hidden role="dialog" aria-modal="true" aria-labelledby="exm-t"><div class="exm-box"><button type="button" class="exm-x" id="exm-x" aria-label="Schließen">×</button><span class="kicker" id="exm-k"></span><h2 id="exm-t"></h2><svg viewBox="0 0 200 200" class="exsvg" id="exm-svg" role="img"></svg><p class="muted small" id="exm-n"></p><ul class="extips" id="exm-tips"></ul></div></div>`);
-      let stop = null, lastBtn = null;
-      const close = () => { if (stop) stop(); stop = null; $('exm').hidden = true; document.body.style.overflow = ''; if (lastBtn) lastBtn.focus(); };
-      const open = btn => {
-        const n = btn.dataset.ex, x = A.info(n); lastBtn = btn;
-        $('exm-t').textContent = n; $('exm-k').textContent = btn.dataset.sr + ' · ' + btn.closest('.tday').querySelector('h2').textContent;
-        $('exm-n').textContent = x.note || ''; $('exm-n').hidden = !x.note;
-        $('exm-svg').setAttribute('aria-label', 'Animation: ' + n);
-        $('exm-tips').innerHTML = x.tip.map(t => `<li>${esc(t)}</li>`).join('');
-        $('exm').hidden = false; document.body.style.overflow = 'hidden'; $('exm-x').focus();
-        stop = A.play($('exm-svg'), n);
-      };
-      $('tdays').addEventListener('click', e => { const b = e.target.closest('.exbtn'); if (b) open(b); });
-      $('exm').addEventListener('click', e => { if (e.target.id === 'exm' || e.target.id === 'exm-x') close(); });
-      addEventListener('keydown', e => { if (e.key === 'Escape' && !$('exm').hidden) close(); });
-    }
-  }
-
-  if (page === 'food') {
-    const N = S.nutrition;
-    $('macros').innerHTML = [[N.kcal.toLocaleString('de-DE'), 'kcal'], [N.p + ' g', 'Protein'], [N.c + ' g', 'Kohlenhydrate'], [N.f + ' g', 'Fett'], N.fiber ? [N.fiber + ' g', 'Ballaststoffe'] : null, [N.water, 'Wasser']].filter(Boolean).map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-    if (N.micros && N.micros.length && $('micros')) { $('micros').innerHTML = microHTML(N); $('micros').hidden = false; }
-    $('meals').innerHTML = N.meals.map(m => `<section class="card meal">${m.time ? `<span class="mtime">ca. ${esc(m.time)} Uhr</span>` : ''}<h2>${esc(m.name)}</h2><ul>${m.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${m.note ? `<p class="muted">${esc(m.note)}</p>` : ''}</section>`).join('');
   }
 
   if (page === 'supps') {

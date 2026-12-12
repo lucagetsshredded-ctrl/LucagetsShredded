@@ -31,7 +31,7 @@ try {
   check(await site.isVisible('#tile-prot') && (await site.textContent('#tile-prot')).includes('Hamsters'), 'Startseite: Stack-Kachel (Steroide & Peptide) sichtbar');
   check(!(await site.textContent('body')).includes('Coaching'), 'Startseite: kein Coaching erwähnt');
   check(await site.$eval('.hx-img', i => i.naturalWidth > 0) && (await site.textContent('.hx-title')).includes('SHREDDED'), 'Hero-Foto und Titel geladen');
-  check(await site.$$eval('.ba img', a => a.length) === 2, 'Vorher/Heute-Bilder da');
+  check((await site.$$('.ba img')).length === 0 && !(await site.textContent('body')).includes('Vorher'), 'Startseite: keine Vorher/Heute-Bilder mehr');
   check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Startseite passt aufs Handy');
   await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-start.png'), fullPage: true });
   check((await site.$$('.prod, .sp, .pimg')).length === 0, 'Startseite: keine Produktbilder');
@@ -41,24 +41,8 @@ try {
   check(await site.evaluate(() => document.querySelector('#stats .stat b').textContent === '18'), 'Startseite: Zahlen stehen sofort da (kein Hochzählen)');
   check(await site.isVisible('#phase') && (await site.textContent('#phase')).includes('Reverse-Diät') && (await site.textContent('#phase')).includes('kcal am Tag') && (await site.textContent('#phase-meta')).includes('Kohlenhydrate') && (await site.textContent('#phase-micro')).includes('Magnesium') && (await site.textContent('#phase-goals')).includes('95 kg') && (await site.textContent('#phase-big')).includes('Classic Physique') && !(await site.textContent('#phase-goals')).includes('Classic'), 'Startseite: Ziele im Aufbau + großes Ziel getrennt');
   check((await site.textContent('#stats')).includes('1,89 m') && (await site.textContent('#stats')).includes('85 kg'), 'Über mich mit Zahlen');
-  await site.click('.mlinks a[href="training"]'); await site.waitForSelector('.tday');
-  check((await site.$$('.tday')).length === 2 && (await site.textContent('#tdays')).includes('Smith Bankdrücken'), 'Training: Push + Pull');
-  check((await site.$$('.twd')).length === 7 && (await site.textContent('#tweek')).replace(/\s+/g, '').includes('MoPushDiPullMiRestDoPushFrPullSaRestSoRest'), 'Training: feste Trainingswoche Mo–So');
-  check((await site.$$('.exbtn')).length === 17, 'Training: alle 17 Übungen haben eine Animation');
-  await site.click('.exbtn[data-ex="Smith Kniebeugen"]'); await site.waitForSelector('#exm:not([hidden])');
-  const f1 = await site.innerHTML('#exm-svg'); await site.waitForTimeout(700); const f2 = await site.innerHTML('#exm-svg');
-  check(f1.length > 200 && f1 !== f2 && (await site.textContent('#exm')).includes('Knie folgen den Zehen'), 'Animation läuft + Ausführungstipps');
-  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Animationsfenster passt aufs Handy');
-  await site.screenshot({ path: (process.env.SHOT || '/tmp/x.png').replace('.png', '-anim.png') });
-  await site.keyboard.press('Escape'); await site.waitForTimeout(200);
-  check(await site.isHidden('#exm'), 'Animationsfenster schließt');
-  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Training passt aufs Handy');
-  await site.goto(BASE); await site.click('.mlinks a[href="ernaehrung"]'); await site.waitForSelector('.meal');
-  check((await site.textContent('#macros .stat b')).trim() !== '0' && (await site.$$('#macros .hud-on')).length === 0, 'Ernährung: Zahlen stehen sofort da (kein Hochzählen)');
-  check((await site.textContent('#macros')).includes('24 g') && (await site.textContent('#micros')).includes('Calcium') && (await site.textContent('#micros')).includes('ca. 2.850 mg'), 'Ernährung: Makros + Ballaststoffe + Mikronährstoffe');
-  check((await site.textContent('#macros')).includes('2.664') && (await site.$$('.meal')).length === 5, 'Ernährung: Makros + 5 Mahlzeiten');
-  check((await site.$$('.mtime')).length === 4 && (await site.textContent('#meals')).includes('ca. 22:00 Uhr'), 'Ernährung: Uhrzeiten der Mahlzeiten');
-  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Ernährung passt aufs Handy');
+  check(!(await site.textContent('.mlinks')).includes('Training') && !(await site.textContent('.mlinks')).includes('Ernährung'), 'Startseite: keine Trainings- und Ernährungskachel mehr');
+  for (const alt of ['training', 'ernaehrung']) { await site.goto(BASE + '/' + alt + '.html'); check(!(await site.textContent('body')).includes('Mahlzeit') && !(await site.$('.tday')), 'Alte Seite ' + alt + ' ist weg'); }
   await site.goto(BASE); await site.waitForTimeout(400);
   await site.click('a.m-supp'); await site.waitForSelector('.prod');
   check(site.url().endsWith('/supplement-stack'), 'Adresse /supplement-stack');

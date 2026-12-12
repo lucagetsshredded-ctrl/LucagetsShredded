@@ -1,6 +1,13 @@
 // Mein Protokoll (fest eingebaut, öffentlich). Neue Einträge über /eintragen kommen live dazu.
 // Format: day (JJJJ-MM-TT), substance, category (Peptid/Steroid), dose, unit, note
-window.PROTOCOL = [{"day":"2026-12-08","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
+window.PROTOCOL = [{"day":"2026-12-12","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
+{"day":"2026-12-11","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
+{"day":"2026-12-11","substance":"Testosteron Enantat","category":"Steroid","dose":100,"unit":"mg","note":""},
+{"day":"2026-12-10","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
+{"day":"2026-12-09","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
+{"day":"2026-12-09","substance":"Testosteron Enantat","category":"Steroid","dose":100,"unit":"mg","note":""},
+{"day":"2026-12-08","substance":"Testosteron Propionat","category":"Steroid","dose":40,"unit":"mg","note":""},
+{"day":"2026-12-08","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
 {"day":"2026-12-08","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
 {"day":"2026-12-07","substance":"Isotretinoin","category":"Medikament","dose":10,"unit":"mg","note":"Cycle 1"},
 {"day":"2026-12-07","substance":"GHK-Cu","category":"Peptid","dose":2,"unit":"mg","note":"Cycle 2"},
