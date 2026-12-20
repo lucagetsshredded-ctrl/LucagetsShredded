@@ -40,7 +40,7 @@ window.SITE = {
     { cat: 'Vitamine & Mineralien', name: 'Zinc Bisglycinate',       img: 'img/products/zink.webp',             dose: '25 mg alle 2 Tage', note: 'Nur aktuell, solange ich GHK-Cu nehme (Kupfer drückt den Zinkspiegel)', url: 'https://www.gnlaboratories.com/products/zinc-bisglycinate-health-line-gn-laboratories' },
     { cat: 'Schlaf & Stress',       name: 'Ashwagandha Shoden®',     img: 'img/products/ashwagandha.webp',      dose: '1 Kapsel vor dem Schlafen', url: 'https://www.gnlaboratories.com/products/ashwagandha-shoden%C2%AE-60-kapseln' },
     { cat: 'Schlaf & Stress',       name: 'Melatonin',               img: 'img/products/melatonin.webp',        dose: '1–4 Tabletten vor dem Schlafen', note: 'Je nach Bedarf', url: 'https://www.gnlaboratories.com/products/melatonin-health-line-gn-laboratories' },
-    { cat: 'Sonstiges',             name: 'Base Powder',             img: 'img/products/base.webp',             dose: '5 g an Trainingstagen', url: 'https://www.gnlaboratories.com/products/base-powder-gn-laboratories' },
+    { cat: 'Sonstiges',             name: 'Base Powder',             img: 'img/products/base.webp',             dose: '2,5 g an Trainingstagen', note: 'Im Intra-Shake', url: 'https://www.gnlaboratories.com/products/base-powder-gn-laboratories' },
     { cat: 'Sonstiges',             name: 'Methylenblau 1 %',        img: 'img/products/methylenblau.webp',     dose: '20 Tropfen (~1 ml) jeden Morgen', note: 'Nüchtern direkt nach dem Aufstehen', url: 'https://www.gnlaboratories.com/products/methylenblau-1-pharma-qualitat-100-ml' }
   ],
 
