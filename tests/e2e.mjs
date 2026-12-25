@@ -41,25 +41,7 @@ try {
   check(await site.evaluate(() => document.querySelector('#stats .stat b').textContent === '18'), 'Startseite: Zahlen stehen sofort da (kein Hochzählen)');
   check(await site.isVisible('#phase') && (await site.textContent('#phase')).includes('Reverse-Diät') && (await site.textContent('#phase')).includes('kcal am Tag') && (await site.textContent('#phase-meta')).includes('Kohlenhydrate') && (await site.textContent('#phase-micro')).includes('Magnesium') && (await site.textContent('#phase-goals')).includes('95 kg') && (await site.textContent('#phase-big')).includes('Classic Physique') && !(await site.textContent('#phase-goals')).includes('Classic'), 'Startseite: Ziele im Aufbau + großes Ziel getrennt');
   check((await site.textContent('#stats')).includes('1,89 m') && (await site.textContent('#stats')).includes('85 kg'), 'Über mich mit Zahlen');
-  check(!(await site.$('.mlinks a[href="training"]')) && !(await site.$('.mlinks a[href="ernaehrung"]')), 'Startseite: keine Trainings- und Ernährungskachel mehr');
-  // --- Shop: Plaene + Fragebogen ---
-  await site.goto(BASE + '/plaene.html'); await site.waitForSelector('.shopcard');
-  check((await site.$$('.shopcard')).length === 3 && (await site.textContent('#shop')).includes('15,00'), 'Pläne: drei Pakete mit Preis');
-  check((await site.textContent('body')).includes('§ 19 UStG') && (await site.textContent('body')).includes('3 Werktagen'), 'Pläne: Kleinunternehmer-Hinweis und Lieferzeit');
-  check((await site.$$('.btn.buy:disabled')).length === 3 && (await site.textContent('.soon')).includes('Kürze'), 'Pläne: Kaufen noch gesperrt, solange Stripe fehlt');
-  check(!!(await site.$('a[href="agb.html"]')) && !!(await site.$('a[href="widerruf.html"]')), 'Pläne: AGB und Widerruf verlinkt');
-  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Pläne passen aufs Handy');
-  await site.goto(BASE + '/widerruf.html');
-  check((await site.textContent('body')).includes('Muster-Widerrufsformular') && (await site.textContent('body')).includes('erlischt vorzeitig'), 'Widerrufsbelehrung vollständig');
-  await site.goto(BASE + '/fragebogen.html?p=beides'); await site.waitForSelector('#fb');
-  check((await site.textContent('#fb-prod')) === 'Beides zusammen', 'Fragebogen kennt das gekaufte Paket');
-  check((await site.$$('#fb input, #fb select, #fb textarea')).length >= 25, 'Fragebogen: alle Felder da');
-  check(await site.evaluate(() => [...document.querySelectorAll('#fb input, #fb select, #fb textarea')].every(e => parseFloat(getComputedStyle(e).fontSize) >= 16)), 'Fragebogen: Felder zoomen nicht beim Antippen');
-  check(Math.abs(await site.evaluate(() => window.innerWidth - document.documentElement.clientWidth)) === 0, 'Fragebogen passt aufs Handy');
-  await site.click('#fb-send'); await site.waitForTimeout(200);
-  check(!(await site.isHidden('#fb')), 'Fragebogen: leeres Formular wird nicht abgeschickt');
-  await site.goto(BASE); await site.waitForTimeout(400);
-  check(!!(await site.$('.mlinks a[href="plaene"]')), 'Startseite: Kachel zu den Plänen');
+  check(!(await site.textContent('.mlinks')).includes('Training') && !(await site.textContent('.mlinks')).includes('Ernährung'), 'Startseite: keine Trainings- und Ernährungskachel mehr');
   for (const alt of ['training', 'ernaehrung']) { await site.goto(BASE + '/' + alt + '.html'); check(!(await site.textContent('body')).includes('Mahlzeit') && !(await site.$('.tday')), 'Alte Seite ' + alt + ' ist weg'); }
   await site.goto(BASE); await site.waitForTimeout(400);
   await site.click('a.m-supp'); await site.waitForSelector('.prod');

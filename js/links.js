@@ -90,55 +90,6 @@ window.SITE = {
     ]
   },
 
-  // ===================================================================
-  //  Shop: Trainings- und Ernährungspläne
-  //  live: auf true stellen, sobald die Stripe-Links eingetragen sind
-  // ===================================================================
-  shop: {
-    live: false,
-    kleinunternehmer: true,        // true = keine Umsatzsteuer (§ 19 UStG)
-    lieferTage: 3,                 // Werktage bis zur Lieferung
-    kontakt: 'kaevermedianetwork@gmail.com',
-    produkte: [
-      {
-        id: 'training',
-        name: 'Individueller Trainingsplan',
-        preis: 15,
-        payUrl: '',                // <- Stripe-Zahlungslink hier eintragen
-        punkte: [
-          'Auf deine Trainingstage und dein Equipment zugeschnitten',
-          'Übungen, Sätze, Wiederholungen und Pausen',
-          'Rücksicht auf Verletzungen und Einschränkungen',
-          'Als PDF, direkt loslegbar'
-        ]
-      },
-      {
-        id: 'ernaehrung',
-        name: 'Individueller Ernährungsplan',
-        preis: 15,
-        payUrl: '',
-        punkte: [
-          'Kalorien und Makros auf dein Ziel berechnet',
-          'Mahlzeiten mit Mengenangaben, keine Standardtabelle',
-          'Rücksicht auf Allergien, Unverträglichkeiten und Vorlieben',
-          'Als PDF, direkt loslegbar'
-        ]
-      },
-      {
-        id: 'beides',
-        name: 'Beides zusammen',
-        preis: 25,
-        best: true,
-        payUrl: '',
-        punkte: [
-          'Trainings- und Ernährungsplan, aufeinander abgestimmt',
-          'Alles aus beiden Paketen',
-          'Günstiger als beides einzeln'
-        ]
-      }
-    ]
-  },
-
   // Protokoll: kommt live aus deiner Eintrage-Seite (/eintragen).
   // Sichtbar erst, wenn du dort "Öffentlich schalten" tippst – hier musst du nichts ändern.
   protocolApi: {

@@ -309,38 +309,3 @@ button.srow:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 
 /* Handy: Eingabefelder mind. 16px, sonst zoomt iPhone-Safari beim Antippen rein */
 @media(max-width:700px){input,select,textarea{font-size:16px}}
-
-/* ===== Shop: Plaene, Fragebogen ===== */
-.shopgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0 10px}
-.shopcard{position:relative;display:flex;flex-direction:column;gap:12px}
-.shopcard.best{border-left-color:var(--or2);box-shadow:0 0 0 1px rgba(255,138,31,.25)}
-.shopcard .tag{position:absolute;top:-10px;right:14px;background:var(--or2);color:#120700;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-.shopcard h2{margin:0;font-size:18px}
-.price{display:flex;align-items:baseline;gap:8px}
-.price b{font-size:30px;line-height:1}
-.price span{color:var(--mut);font-size:12.5px}
-.ticks{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1}
-.ticks li{position:relative;padding-left:24px;font-size:14px}
-.ticks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--or2);font-weight:800}
-.btn.buy{width:100%;text-align:center}
-.btn.buy:disabled{background:#2a2a30;color:var(--mut);cursor:not-allowed}
-.soon{margin:4px 0 0}
-.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.steps li{counter-increment:s;position:relative;padding-left:46px;min-height:34px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(232,80,14,.16);border:1px solid rgba(255,138,31,.45);color:var(--or2);font-weight:800}
-.steps li b{display:block;margin-bottom:2px}
-.steps li span{color:var(--mut);font-size:14px}
-.faq{display:grid;gap:8px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.faq summary{cursor:pointer;font-weight:600}
-.faq p{margin:8px 0 0;color:var(--mut);font-size:14px}
-.fbform{display:grid;gap:0}
-.fbform .card{display:grid;gap:12px}
-.fbform .fl{max-width:none;font-size:13.5px}
-.fbform input,.fbform select,.fbform textarea{width:100%;background:#0b0b0d;border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:16px;padding:10px 12px}
-.fbform textarea{resize:vertical}
-.fbform input:focus,.fbform select:focus,.fbform textarea:focus{outline:2px solid var(--or2);outline-offset:1px}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--tx);line-height:1.5}
-.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--or)}
-.done{border-left-color:var(--ok)}
-.done h2{margin:0 0 8px}
