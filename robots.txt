@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /eintragen
-Disallow: /statistik
-Disallow: /tests/
-Sitemap: https://lucagetsshredded.pages.dev/sitemap.xml
